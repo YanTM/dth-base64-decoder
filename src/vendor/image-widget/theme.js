@@ -1,0 +1,1 @@
+(function(){try{var p=new URLSearchParams(location.search),t=p.get('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.dataset.siteTheme=t;document.documentElement.style.colorScheme=t;}catch{document.documentElement.dataset.theme='light';}})();

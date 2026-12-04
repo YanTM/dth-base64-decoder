@@ -1,0 +1,13 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dth-bg" x1="10" y1="7" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4B88F7"/>
+      <stop offset="0.55" stop-color="#2864DE"/>
+      <stop offset="1" stop-color="#1949B7"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="17" fill="url(#dth-bg)"/>
+  <rect x="3.75" y="3.75" width="56.5" height="56.5" rx="16.25" stroke="white" stroke-opacity="0.2" stroke-width="1.5"/>
+  <path d="M19 21L31 32L19 43" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 42H48" stroke="#BBD2FF" stroke-width="6" stroke-linecap="round"/>
+</svg>

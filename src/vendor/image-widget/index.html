@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-dth-tool-id="base64-to-image">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark">
+  <title>Base64 to Image</title><link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=next-tools-20261130-r1">
+  <script src="./theme.js"></script><script type="module" src="./app.mjs?v=next-tools-20261130-r1"></script>
+</head>
+<body><main class="app">
+  <header class="heading"><div><p class="eyebrow" data-i18n="eyebrow">From encoded data to a real image</p><h1 data-i18n="title">Base64 to Image</h1><p class="subtitle" data-i18n="subtitle">Paste Base64 or an image Data URI, then decode and review locally.</p></div><button id="theme-button" type="button" class="quiet" data-i18n="theme" data-i18n-aria="themeAria" aria-label="Switch color theme">Theme</button></header>
+  <section class="panel input-panel" aria-labelledby="input-heading">
+    <div class="panel-heading"><h2 id="input-heading" data-i18n="inputHeading">Encoded image</h2><span class="badge" data-i18n="localBadge">Local processing</span></div>
+    <div class="examples-bar"><button id="load-example-btn" type="button" data-i18n="load">Load PNG example</button><button id="clear-btn" class="quiet" type="button" data-i18n="clear">Clear</button></div>
+    <label for="base64-input" data-i18n="inputLabel">Base64 or image Data URI</label>
+    <textarea id="base64-input" rows="8" maxlength="8388608" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="input-help" data-guide-target="input" class="ym-disable-keys ym-hide-content ph-no-capture" data-private="true" data-clarity-mask="true"></textarea>
+    <p id="input-help" class="help" data-i18n="inputHelp">PNG, JPEG, GIF or WebP only. ASCII whitespace is ignored. Use standard Base64 with padding; URL-safe Base64 and SVG are not supported. The example fills the input without running.</p>
+    <fieldset id="options-panel" data-guide-target="options"><legend data-i18n="options">Preview options</legend><label for="preview-background" data-i18n="background">Preview background</label><select id="preview-background"><option value="checker" data-i18n="checker">Checkerboard</option><option value="light" data-i18n="light">Light</option><option value="dark" data-i18n="dark">Dark</option></select><p class="help" data-i18n="backgroundHelp">Changes only the preview background. Image bytes stay unchanged.</p></fieldset>
+    <div class="run-bar"><div><button id="decode-btn" class="primary" type="button" data-guide-target="run" data-i18n="decode">Decode image</button><button id="cancel-btn" type="button" hidden data-i18n="cancel">Cancel</button></div><span class="help" data-i18n="shortcut">Ctrl / ⌘ + Enter</span></div>
+  </section>
+  <section id="result-panel" class="panel result-panel" aria-labelledby="result-heading" aria-busy="false">
+    <div class="panel-heading"><h2 id="result-heading" data-i18n="resultHeading">Result</h2><span id="result-badge" class="badge" data-i18n="notDecoded">Not decoded</span></div>
+    <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true" data-i18n="initial">Paste encoded image data or load the example, then choose Decode image.</p>
+    <div id="result-content" hidden data-guide-target="result" class="ym-hide-content ph-no-capture" data-private="true" data-clarity-mask="true">
+      <div id="image-preview" class="image-preview" data-background="checker" aria-label="Decoded image preview" data-i18n-aria="previewAria"></div>
+      <dl class="facts"><div><dt data-i18n="formatLabel">Format</dt><dd id="image-format"></dd></div><div><dt data-i18n="mimeLabel">MIME type</dt><dd id="image-mime"></dd></div><div><dt data-i18n="dimensionsLabel">Dimensions</dt><dd id="image-dimensions"></dd></div><div><dt data-i18n="bytesLabel">File bytes</dt><dd id="image-bytes"></dd></div></dl>
+      <p id="animation-note" class="help" hidden data-i18n="animation">This image may animate. Original bytes, animation and metadata are retained.</p>
+      <label for="data-uri-output" data-i18n="outputLabel">Normalized image Data URI</label><textarea id="data-uri-output" rows="3" readonly spellcheck="false" wrap="off" class="ym-disable-keys ym-hide-content ph-no-capture" data-private="true" data-clarity-mask="true"></textarea>
+    </div>
+    <div class="output-actions" data-guide-target="export"><button id="copy-data-uri-btn" type="button" disabled data-i18n="copy">Copy Data URI</button><button id="download-image-btn" type="button" disabled data-i18n="download">Download image</button></div>
+    <p id="export-status" class="help export-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </section>
+  <details class="panel limits"><summary data-i18n="rulesTitle">Formats, limits and privacy</summary><div><p data-i18n="formatRule">The tool checks image signatures and dimensions, then asks this browser to decode the image. A matching header alone is not a successful result. Unsupported or malformed data has no exportable result.</p><p data-i18n="limitsRule">Limits: 8 MiB of input characters including whitespace and the Data URI header, 6 MiB decoded bytes, 8192 pixels per side, 16,777,216 canvas pixels across all animation frames, 100 frames and two-second worker and browser-decode deadlines.</p><p data-i18n="preserveRule">Download preserves original image bytes; it does not re-encode, resize, sanitize or remove metadata. GIF, WebP and PNG may animate. This is not a security or malware scan.</p><p data-i18n="privacyRule">Input and image data stay in this tab. The tool has no uploads, URL fetching or stored history. Clipboard and download run only when you choose them.</p></div></details>
+</main></body></html>

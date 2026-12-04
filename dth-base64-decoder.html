@@ -1,0 +1,1289 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>Base64 Decode — Developer Tooling Hub</title><style>:root{color-scheme:light;--bg:#f6f8fc;--panel:#fff;--text:#17223b;--muted:#596982;--line:#d5deee;--input:#fff;--accent:#315bd6;--soft:#eef2ff;--error:#b42338;--success:#137850;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}html[data-theme=dark]{color-scheme:dark;--bg:#0c111b;--panel:#141d2d;--text:#e8eefb;--muted:#a6b5cf;--line:#34425e;--input:#0e1625;--accent:#9db6ff;--soft:#1c2a49;--error:#ffa6b4;--success:#6ce0ac}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6}.app{max-width:1080px;margin:0 auto;padding:24px 20px 32px;min-width:0}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.heading>div{min-width:0}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}h1{font-size:clamp(26px,4.5vw,34px);line-height:1.2;margin:0 0 10px;overflow-wrap:anywhere}h2{font-size:19px;margin:0}.subtitle{margin:0;max-width:740px;color:var(--muted)}.panel{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:4px;margin-bottom:16px;min-width:0}.panel-heading{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}.badge{font-size:12px;line-height:1.4;background:var(--soft);padding:5px 9px;border:1px solid var(--line);border-radius:3px;max-width:100%;overflow-wrap:anywhere}.examples-bar,.run-bar,.output-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.examples-bar{margin-bottom:14px}.run-bar{justify-content:space-between;margin-top:18px}.run-bar>div{display:flex;gap:10px;flex-wrap:wrap}.output-actions{margin-top:16px}button,input,textarea,select{font:inherit}button,select{min-height:42px;border:1px solid var(--line);border-radius:3px;color:var(--text);background:var(--input);padding:9px 13px;max-width:100%}button{font-weight:650;cursor:pointer;white-space:normal;overflow-wrap:anywhere}button:hover:not(:disabled){background:var(--soft)}button:disabled{cursor:not-allowed;opacity:.5}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}html[data-theme=dark] button.primary{color:#101b35}button.quiet{background:transparent}button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}label{display:block;font-weight:650;margin-bottom:6px}textarea{display:block;width:100%;min-width:0;max-width:100%;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:3px;background:var(--input);color:var(--text);font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto}textarea:read-only{background:var(--bg)}.help{color:var(--muted);font-size:13px;line-height:1.6;margin:9px 0 0}.status{padding:12px 14px;background:var(--soft);border-left:3px solid var(--line);overflow-wrap:anywhere;margin:0 0 14px}.status[data-state=error]{border-left-color:var(--error);color:var(--error)}.status[data-state=success]{border-left-color:var(--success)}fieldset{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:3px;min-width:0}legend{font-weight:700;padding:0 5px}.image-preview{display:flex;align-items:center;justify-content:center;min-height:170px;max-height:480px;overflow:auto;border:1px solid var(--line);padding:16px;background-color:#fff;background-image:conic-gradient(#e3e7ef 25%,transparent 0 50%,#e3e7ef 0 75%,transparent 0);background-size:20px 20px}.image-preview[data-background=light]{background:#fff}.image-preview[data-background=dark]{background:#182235}.image-preview img{display:block;max-width:100%;max-height:440px;object-fit:contain}.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.facts>div{padding:10px;border:1px solid var(--line);min-width:0}.facts dt{font-size:12px;color:var(--muted)}.facts dd{margin:3px 0 0;font-weight:700;overflow-wrap:anywhere}.limits{padding:0}.limits summary{padding:14px 20px;cursor:pointer;font-weight:700}.limits>div{padding:0 20px 16px}.limits p{color:var(--muted);font-size:13px}.export-status{min-height:1.5em}[hidden]{display:none!important}@media(max-width:600px){.app{padding:16px 12px 24px}.panel{padding:15px}.heading{gap:10px}.heading>button{font-size:13px;padding:8px 10px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.limits{padding:0}.limits summary{padding:14px 15px}.limits>div{padding:0 15px 15px}.run-bar{align-items:flex-start}.image-preview{padding:10px;min-height:150px}}
+.image-preview img{min-width:min(96px,100%)}
+
+.shell-heading{margin-bottom:24px}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;margin-bottom:26px}.brand-icon{display:block;width:32px;height:32px}.brand-icon svg{width:32px;height:32px}.shell-title{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.shell-title h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.045em;margin-bottom:12px}.shell-title .eyebrow{color:var(--accent);margin-bottom:10px}.mode-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.modes{display:flex;gap:4px;border:1px solid var(--line);background:var(--panel);padding:4px;border-radius:4px}.modes [aria-selected=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}.modes [aria-selected=false]{background:transparent;border-color:transparent}.inline-label{margin:0;font-size:13px;color:var(--muted)}.view-tabs{margin:16px 0}.view-tabs [aria-pressed=true]{background:var(--soft);border-color:var(--accent)}.next-step{border-color:var(--accent)}.next-step .eyebrow{color:var(--accent)}.next-step h2{font-size:23px;margin-bottom:9px}.next-step button{margin-top:18px}.guide-index ol{padding-left:22px;margin-bottom:0;color:var(--muted)}.guide-index li{margin:16px 0}.guide-index strong{color:var(--text);display:block}.shell-footer{padding:20px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.shell-footer a,.limits a{color:var(--accent);text-underline-offset:3px}.shell-footer p{margin:0;flex-basis:100%;max-width:800px}.walkthrough{position:fixed;bottom:20px;right:20px;z-index:20;width:min(440px,calc(100vw - 32px));padding:20px;background:var(--panel);border:1px solid var(--accent);border-radius:6px;box-shadow:0 12px 48px #0006}.walkthrough p{color:var(--muted);font-size:14px;margin:10px 0}.tour-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.tour-top button{font-size:24px;line-height:1;padding:4px 10px;min-height:32px}.walkthrough h2{font-size:20px;line-height:1.3}.walkthrough .output-actions{gap:8px}.walkthrough .output-actions button{padding:8px 10px;min-height:38px;font-size:13px}.dth-tour-target{outline:3px solid var(--accent)!important;outline-offset:5px;scroll-margin:24px}.limits h3{font-size:16px;margin-bottom:6px}.limits p{overflow-wrap:anywhere}#image-panel>.heading{margin-top:8px}#image-panel>.heading h1{font-size:28px}#image-panel .heading #theme-button{display:none}@media(max-width:600px){.shell-title{gap:12px}.shell-title>button{font-size:13px;padding:8px 10px}.mode-bar{gap:8px}.mode-bar>button{font-size:13px}.modes button{padding:8px 12px}.walkthrough{bottom:10px;right:10px;width:calc(100vw - 20px);padding:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.shell-footer{display:block}.shell-footer span{display:block;margin:12px 0}}
+
+/* A distinct instruction surface, next to the real control in tall iframes. */
+.walkthrough {
+  --text: #14294b;
+  --muted: #405879;
+  --line: #b9cdec;
+  --input: #ffffff;
+  --soft: #e3edff;
+  --accent: #2463eb;
+  position: relative;
+  bottom: auto;
+  right: auto;
+  width: 100%;
+  max-width: 760px;
+  margin: 22px auto 26px;
+  padding: 22px 24px;
+  flex-basis: 100%;
+  scroll-margin: 16px;
+  color: var(--text);
+  background: linear-gradient(125deg, #ffffff, #eef4ff);
+  border: 2px solid #78a1ff;
+  border-left: 7px solid #2463eb;
+  border-radius: 12px;
+  box-shadow: 0 18px 46px #0005, 0 0 0 5px #78a1ff25;
+}
+.walkthrough .tour-top { align-items: flex-start; margin-bottom: 16px; }
+.walkthrough .tour-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.walkthrough .tour-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  color: #1745a3;
+  background: #dce8ff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.walkthrough .tour-label svg { width: 16px; height: 16px; flex: none; }
+.walkthrough #tour-progress {
+  margin: 0;
+  padding: 5px 9px;
+  border: 1px solid #c4d4ef;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #385375;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+.walkthrough h2 { color: #14294b; font-size: 22px; line-height: 1.3; }
+.walkthrough p { color: #405879; font-size: 15px; line-height: 1.65; margin: 12px 0; }
+.walkthrough .help:not(:empty) {
+  padding: 10px 12px;
+  border-left: 3px solid #2463eb;
+  background: #e1ebff;
+  border-radius: 4px;
+  color: #224476;
+  font-size: 14px;
+}
+.walkthrough .output-actions { margin-top: 18px; gap: 10px; }
+.walkthrough .output-actions button { min-height: 42px; padding: 9px 14px; font-size: 14px; }
+.walkthrough button:not(.primary) { color: #24416c; background: #ffffff; border-color: #b9cdec; }
+.walkthrough button:not(.primary):hover:not(:disabled) { background: #e3edff; }
+.walkthrough button:disabled { color: #7c8ba3; background: #edf2fa; border-color: #d4deed; opacity: 1; }
+.walkthrough #tour-next { background: #2463eb; color: #ffffff; border-color: #2463eb; }
+.walkthrough #tour-next:hover { background: #174ec2; border-color: #174ec2; }
+.walkthrough #tour-close { min-width: 36px; min-height: 36px; padding: 3px 9px; color: #24416c; border-radius: 6px; }
+html[data-theme=light] .walkthrough { box-shadow: 0 14px 34px #213d6925, 0 0 0 5px #78a1ff1a; }
+@media (max-width: 600px) {
+  .walkthrough { bottom: auto; right: auto; width: 100%; padding: 17px 16px; margin: 20px 0 24px; border-left-width: 5px; }
+  .walkthrough .tour-meta { gap: 7px; }
+  .walkthrough h2 { font-size: 20px; }
+  .walkthrough .output-actions { gap: 8px; }
+  .walkthrough .output-actions button { padding: 8px 11px; }
+}
+</style></head><body><main class="app shell">
+<header class="shell-heading"><a class="brand" href="https://developertoolinghub.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=base64_decode" target="_blank" rel="noopener"><span class="brand-icon"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dth-bg" x1="10" y1="7" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4B88F7"/>
+      <stop offset="0.55" stop-color="#2864DE"/>
+      <stop offset="1" stop-color="#1949B7"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="17" fill="url(#dth-bg)"/>
+  <rect x="3.75" y="3.75" width="56.5" height="56.5" rx="16.25" stroke="white" stroke-opacity="0.2" stroke-width="1.5"/>
+  <path d="M19 21L31 32L19 43" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 42H48" stroke="#BBD2FF" stroke-width="6" stroke-linecap="round"/>
+</svg>
+</span>Developer Tooling Hub</a><div class="shell-title"><div><p class="eyebrow">Free browser tool · Your data, your next step</p><h1>Base64 Decode</h1><p class="subtitle">Recover readable text, original files or an image. Inspect the result, then continue in the right DTH tool.</p></div><button id="shell-theme" class="quiet" type="button">Theme</button></div></header>
+<div class="mode-bar"><div class="modes" role="tablist" aria-label="Decoder mode"><button id="mode-universal" role="tab" aria-selected="true" aria-controls="universal-panel" type="button">Universal</button><button id="mode-image" role="tab" aria-selected="false" aria-controls="image-panel" tabindex="-1" type="button">Image</button></div><button id="how-to-use" class="quiet" type="button">How to use</button></div>
+<section id="universal-panel" role="tabpanel" aria-labelledby="mode-universal"></section>
+<section id="image-panel" role="tabpanel" aria-labelledby="mode-image" hidden>
+  <header class="heading"><div><p class="eyebrow" data-i18n="eyebrow">From encoded data to a real image</p><h1 data-i18n="title">Base64 to Image</h1><p class="subtitle" data-i18n="subtitle">Paste Base64 or an image Data URI, then decode and review locally.</p></div><button id="theme-button" type="button" class="quiet" data-i18n="theme" data-i18n-aria="themeAria" aria-label="Switch color theme">Theme</button></header>
+  <section class="panel input-panel" aria-labelledby="input-heading">
+    <div class="panel-heading"><h2 id="input-heading" data-i18n="inputHeading">Encoded image</h2><span class="badge" data-i18n="localBadge">Local processing</span></div>
+    <div class="examples-bar"><button id="load-example-btn" type="button" data-i18n="load">Load PNG example</button><button id="clear-btn" class="quiet" type="button" data-i18n="clear">Clear</button></div>
+    <label for="base64-input" data-i18n="inputLabel">Base64 or image Data URI</label>
+    <textarea id="base64-input" rows="8" maxlength="8388608" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="input-help" data-guide-target="input" class="ym-disable-keys ym-hide-content ph-no-capture" data-private="true" data-clarity-mask="true"></textarea>
+    <p id="input-help" class="help" data-i18n="inputHelp">PNG, JPEG, GIF or WebP only. ASCII whitespace is ignored. Use standard Base64 with padding; URL-safe Base64 and SVG are not supported. The example fills the input without running.</p>
+    <fieldset id="options-panel" data-guide-target="options"><legend data-i18n="options">Preview options</legend><label for="preview-background" data-i18n="background">Preview background</label><select id="preview-background"><option value="checker" data-i18n="checker">Checkerboard</option><option value="light" data-i18n="light">Light</option><option value="dark" data-i18n="dark">Dark</option></select><p class="help" data-i18n="backgroundHelp">Changes only the preview background. Image bytes stay unchanged.</p></fieldset>
+    <div class="run-bar"><div><button id="decode-btn" class="primary" type="button" data-guide-target="run" data-i18n="decode">Decode image</button><button id="cancel-btn" type="button" hidden data-i18n="cancel">Cancel</button></div><span class="help" data-i18n="shortcut">Ctrl / ⌘ + Enter</span></div>
+  </section>
+  <section id="result-panel" class="panel result-panel" aria-labelledby="result-heading" aria-busy="false">
+    <div class="panel-heading"><h2 id="result-heading" data-i18n="resultHeading">Result</h2><span id="result-badge" class="badge" data-i18n="notDecoded">Not decoded</span></div>
+    <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true" data-i18n="initial">Paste encoded image data or load the example, then choose Decode image.</p>
+    <div id="result-content" hidden data-guide-target="result" class="ym-hide-content ph-no-capture" data-private="true" data-clarity-mask="true">
+      <div id="image-preview" class="image-preview" data-background="checker" aria-label="Decoded image preview" data-i18n-aria="previewAria"></div>
+      <dl class="facts"><div><dt data-i18n="formatLabel">Format</dt><dd id="image-format"></dd></div><div><dt data-i18n="mimeLabel">MIME type</dt><dd id="image-mime"></dd></div><div><dt data-i18n="dimensionsLabel">Dimensions</dt><dd id="image-dimensions"></dd></div><div><dt data-i18n="bytesLabel">File bytes</dt><dd id="image-bytes"></dd></div></dl>
+      <p id="animation-note" class="help" hidden data-i18n="animation">This image may animate. Original bytes, animation and metadata are retained.</p>
+      <label for="data-uri-output" data-i18n="outputLabel">Normalized image Data URI</label><textarea id="data-uri-output" rows="3" readonly spellcheck="false" wrap="off" class="ym-disable-keys ym-hide-content ph-no-capture" data-private="true" data-clarity-mask="true"></textarea>
+    </div>
+    <div class="output-actions" data-guide-target="export"><button id="copy-data-uri-btn" type="button" disabled data-i18n="copy">Copy Data URI</button><button id="download-image-btn" type="button" disabled data-i18n="download">Download image</button></div>
+    <p id="export-status" class="help export-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </section>
+  <details class="panel limits"><summary data-i18n="rulesTitle">Formats, limits and privacy</summary><div><p data-i18n="formatRule">The tool checks image signatures and dimensions, then asks this browser to decode the image. A matching header alone is not a successful result. Unsupported or malformed data has no exportable result.</p><p data-i18n="limitsRule">Limits: 8 MiB of input characters including whitespace and the Data URI header, 6 MiB decoded bytes, 8192 pixels per side, 16,777,216 canvas pixels across all animation frames, 100 frames and two-second worker and browser-decode deadlines.</p><p data-i18n="preserveRule">Download preserves original image bytes; it does not re-encode, resize, sanitize or remove metadata. GIF, WebP and PNG may animate. This is not a security or malware scan.</p><p data-i18n="privacyRule">Input and image data stay in this tab. The tool has no uploads, URL fetching or stored history. Clipboard and download run only when you choose them.</p></div></details>
+<section id="image-next" class="panel next-step" hidden><p class="eyebrow">Continue with this image</p><h2>Use the image in your page.</h2><p class="subtitle">Open the original decoded file in Image to Base64 on DTH. Get a ready-to-use HTML &lt;img&gt; or CSS url() snippet, with size diagnostics.</p><button id="image-continue" class="primary" type="button">Get HTML / CSS snippets</button><p id="image-handoff-status" class="help" role="status" aria-live="polite"></p></section></section>
+<section class="panel guide-index"><div class="panel-heading"><h2>Learn while you work</h2><button id="start-guide" type="button">Start walkthrough</button></div><p class="subtitle">The walkthrough highlights the real controls. Load an example, make the action yourself and inspect the actual result.</p><ol id="guide-steps"></ol></section>
+<details class="panel limits"><summary>Image examples and common questions</summary><div><h3>Inspect an embedded image</h3><p>Paste a data:image/png;base64,… value from a test fixture. Decode it, check the PNG preview and dimensions, then download the same image bytes. A URL such as https://example.com/image.png is not Base64 input and is never fetched.</p><h3>Check a raw Base64 payload</h3><p>Paste only the encoded image bytes without a Data URI prefix. The tool identifies a supported raster format from its file signature and verifies browser decoding; arbitrary Base64 text is not automatically an image.</p><h3>View transparency without editing the file</h3><p>Switch between checkerboard, light and dark preview backgrounds to see transparent areas. The choice changes neither pixels nor the downloaded bytes. Supported GIF, WebP or PNG files may animate in the browser.</p><h3>Common errors</h3><ul><li>The input is empty, has invalid Base64, or uses a malformed or unsupported Data URI. Use standard padded Base64; URL-safe Base64 is unsupported. Paste image data rather than a remote URL or HTML element.</li><li>The decoded signature is not PNG, JPEG, GIF or WebP, a declared Data URI type disagrees with the image, or the browser cannot decode the file. SVG is deliberately unsupported.</li><li>The input, decoded file, dimensions, pixel count or processing time exceeds a visible limit. Use a smaller image; Base64 decoding is not image compression.</li><li>Editing the input invalidates the old preview and export. Finish a fresh decode before copying or downloading the new data.</li><li>A valid preview is not a security scan, proof of ownership or a metadata scrub. Original metadata is retained, and animated formats can animate.</li></ul><h3>How do I convert Base64 to an image?</h3><p>Paste raw Base64 or an image Data URI and use Decode image. After the browser successfully decodes a supported raster file, inspect the preview and choose Download image.</p><h3>Which image formats are supported?</h3><p>PNG, JPEG, GIF and WebP, subject to browser decoding and the displayed size limits. SVG and other image types are rejected. A Base64 string containing ordinary text is not a supported image.</p><h3>Does the download change image quality or remove metadata?</h3><p>No. It exports the original decoded bytes. There is no resizing, recompression or metadata removal. Animations in GIF, WebP or PNG remain part of the original file.</p><h3>Can I copy the image as a Data URI?</h3><p>Yes. Copy Data URI copies a normalized image Data URI for the current decoded result. Clipboard success is shown after browser confirmation; a download request does not prove that the browser saved the file.</p><h3>Is Base64 encryption, and is this a safety check?</h3><p>Base64 is an encoding. A successful image decode only confirms the supported file can be interpreted by this browser; it is not a malware or content safety scan. The image is processed locally without an upload.</p></div></details>
+<footer class="shell-footer"><a href="https://developertoolinghub.com/tools/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=base64_decode" target="_blank" rel="noopener">Explore all DTH tools</a><a href="./dth-base64-decoder.html" download="dth-base64-decoder.html">Download standalone HTML</a><span>Free · English · No DTH account required</span><p>Decoding runs in your browser. No installation or DTH account is required. Download results you want to keep.</p></footer></main>
+<aside id="walkthrough" class="walkthrough" aria-labelledby="tour-title" hidden><div class="tour-top"><div class="tour-meta"><span class="tour-label"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M8 7.5a2 2 0 1 1 3.4 1.4c-.9.6-1.4 1-1.4 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14" r="1" fill="currentColor"/></svg>How to use</span><span id="tour-progress" class="eyebrow"></span></div><button id="tour-close" class="quiet" type="button" aria-label="Close walkthrough">×</button></div><h2 id="tour-title"></h2><p id="tour-text"></p><p id="tour-unavailable" class="help" role="status"></p><div class="output-actions"><button id="tour-prev" type="button">Back</button><button id="tour-locate" type="button">Show control</button><button id="tour-next" class="primary" type="button">Next</button></div></aside>
+<script>window.DTH_BUILD={"imageGuide":{"intro":"Decode a small image, inspect its actual preview and export the current original bytes when useful.","steps":[{"id":"input","title":"Paste Base64 image data","text":"Paste raw Base64 or a supported image Data URI. Loading an example only fills the input; no remote URL is fetched.","controls":["Base64 or image Data URI"],"targetId":"input"},{"id":"options","title":"Choose the preview background","text":"Choose checkerboard, light or dark to see transparency. This view option changes no image bytes and does not start decoding.","controls":["Preview background"],"targetId":"options"},{"id":"decode","title":"Decode the current image","text":"Use Decode image after all inputs, or Ctrl/Command+Enter. Signature and browser decoding must both succeed before export becomes available.","controls":["Decode image"],"targetId":"run"},{"id":"result","title":"Inspect the preview and image details","text":"Check the actual image, detected type, dimensions and byte size. A valid preview is not a security scan; metadata remains in the original file.","controls":["Result"],"targetId":"result","unavailableText":"Decode a supported image first to show the current result."},{"id":"export","title":"Copy the Data URI or request a download","text":"Copy Data URI uses browser clipboard confirmation. Download image requests the original decoded bytes; check the browser to confirm the file was saved.","controls":["Copy Data URI","Download image"],"targetId":"export","unavailableText":"Finish a valid current decode to enable export."}],"success":"You inspected the current supported raster image and can export its original bytes or normalized Data URI."},"receiverUrl":"https://developertoolinghub.com/colab/continue/"};window.__dthImageWorkerUrl=URL.createObjectURL(new Blob(["(() => {\n  // tools/google-colab-base64-decoder/vendor/image-widget/core.mjs\n  var LIMITS = Object.freeze({ encodedChars: 8 * 1024 * 1024, decodedBytes: 6 * 1024 * 1024, dimension: 8192, pixels: 16 * 1024 * 1024, frames: 100, timeoutMs: 2e3 });\n  var ERROR_CODES = Object.freeze([\"empty_input\", \"input_limit\", \"invalid_data_uri\", \"unsupported_format\", \"invalid_base64\", \"decoded_limit\", \"non_image\", \"mime_mismatch\", \"invalid_image\", \"image_dimensions\", \"pixel_limit\", \"frame_limit\", \"dimension_mismatch\", \"image_decode_error\", \"worker_unavailable\", \"worker_error\", \"timeout\", \"cancelled\", \"clipboard_unavailable\", \"download_unavailable\", \"internal_error\"]);\n  var Base64ImageError = class extends Error {\n    constructor(code) {\n      super(code);\n      this.name = \"Base64ImageError\";\n      this.code = ERROR_CODES.includes(code) ? code : \"internal_error\";\n    }\n  };\n  var fail = (code) => {\n    throw new Base64ImageError(code);\n  };\n  var serializeError = (error) => ({ code: ERROR_CODES.includes(error?.code) ? error.code : \"internal_error\" });\n  var ascii = (b, p, n) => String.fromCharCode(...b.subarray(p, p + n));\n  var u16be = (b, p) => b[p] * 256 + b[p + 1];\n  var u16le = (b, p) => b[p] + b[p + 1] * 256;\n  var u24le = (b, p) => b[p] + b[p + 1] * 256 + b[p + 2] * 65536;\n  var u32be = (b, p) => b[p] * 16777216 + b[p + 1] * 65536 + b[p + 2] * 256 + b[p + 3];\n  var u32le = (b, p) => b[p] + b[p + 1] * 256 + b[p + 2] * 65536 + b[p + 3] * 16777216;\n  function dimensions(width, height, frames = 1) {\n    if (!Number.isInteger(width) || !Number.isInteger(height) || width \u003c 1 || height \u003c 1 || width > LIMITS.dimension || height > LIMITS.dimension) fail(\"image_dimensions\");\n    if (width * height * frames > LIMITS.pixels) fail(\"pixel_limit\");\n    if (!Number.isInteger(frames) || frames \u003c 1 || frames > LIMITS.frames) fail(\"frame_limit\");\n    return { width, height, frames, animated: frames > 1 };\n  }\n  var crcTable = Uint32Array.from({ length: 256 }, (_, n) => {\n    let c = n;\n    for (let i = 0; i \u003c 8; i++) c = c >>> 1 ^ (c & 1 ? 3988292384 : 0);\n    return c >>> 0;\n  });\n  function crc32(b, start, end) {\n    let c = 4294967295;\n    for (let p = start; p \u003c end; p++) c = crcTable[(c ^ b[p]) & 255] ^ c >>> 8;\n    return (c ^ 4294967295) >>> 0;\n  }\n  function png(b) {\n    if (b.length \u003c 45 || u32be(b, 8) !== 13 || ascii(b, 12, 4) !== \"IHDR\") fail(\"invalid_image\");\n    const width = u32be(b, 16), height = u32be(b, 20);\n    dimensions(width, height);\n    const depths = { 0: [1, 2, 4, 8, 16], 2: [8, 16], 3: [1, 2, 4, 8], 4: [8, 16], 6: [8, 16] };\n    if (!depths[b[25]]?.includes(b[24]) || b[26] !== 0 || b[27] !== 0 || b[28] > 1) fail(\"invalid_image\");\n    let p = 8, data = 0, frames = 1, frameControls = 0, declaredAnimation = false, ended = false;\n    while (p + 12 \u003c= b.length) {\n      const size = u32be(b, p), type = ascii(b, p + 4, 4), end = p + 12 + size;\n      if (end > b.length || !/^[A-Za-z]{4}$/.test(type) || crc32(b, p + 4, p + 8 + size) !== u32be(b, p + 8 + size)) fail(\"invalid_image\");\n      if (type === \"IHDR\" && p !== 8) fail(\"invalid_image\");\n      if (type === \"IDAT\") data += size;\n      if (type === \"acTL\") {\n        if (declaredAnimation || size !== 8 || data) fail(\"invalid_image\");\n        frames = u32be(b, p + 8);\n        dimensions(width, height, frames);\n        declaredAnimation = true;\n      }\n      if (type === \"fcTL\") {\n        if (!declaredAnimation || size !== 26) fail(\"invalid_image\");\n        const w = u32be(b, p + 12), h = u32be(b, p + 16), x = u32be(b, p + 20), y = u32be(b, p + 24);\n        if (!w || !h || x + w > width || y + h > height) fail(\"invalid_image\");\n        frameControls++;\n      }\n      if (type === \"IEND\") {\n        if (size !== 0 || !data || end !== b.length) fail(\"invalid_image\");\n        ended = true;\n        break;\n      }\n      p = end;\n    }\n    if (!ended || declaredAnimation && frameControls !== frames) fail(\"invalid_image\");\n    return { ...dimensions(width, height, frames), animated: declaredAnimation };\n  }\n  function gif(b) {\n    if (b.length \u003c 14) fail(\"invalid_image\");\n    const width = u16le(b, 6), height = u16le(b, 8);\n    dimensions(width, height);\n    let p = 13 + (b[10] & 128 ? 3 * 2 ** ((b[10] & 7) + 1) : 0), frames = 0, ended = false;\n    function blocks() {\n      let count = 0;\n      while (p \u003c b.length) {\n        const size = b[p++];\n        if (!size) return count;\n        if (p + size > b.length) fail(\"invalid_image\");\n        p += size;\n        count += size;\n      }\n      fail(\"invalid_image\");\n    }\n    while (p \u003c b.length) {\n      const type = b[p++];\n      if (type === 59) {\n        ended = p === b.length;\n        break;\n      }\n      if (type === 33) {\n        if (p >= b.length) fail(\"invalid_image\");\n        p++;\n        blocks();\n        continue;\n      }\n      if (type !== 44 || p + 9 > b.length) fail(\"invalid_image\");\n      const x = u16le(b, p), y = u16le(b, p + 2), w = u16le(b, p + 4), h = u16le(b, p + 6), flags = b[p + 8];\n      p += 9;\n      if (!w || !h || x + w > width || y + h > height) fail(\"invalid_image\");\n      if (flags & 128) p += 3 * 2 ** ((flags & 7) + 1);\n      if (p >= b.length || b[p] \u003c 2 || b[p] > 8) fail(\"invalid_image\");\n      p++;\n      if (!blocks()) fail(\"invalid_image\");\n      frames++;\n      dimensions(width, height, frames);\n    }\n    if (!ended || !frames) fail(\"invalid_image\");\n    return dimensions(width, height, frames);\n  }\n  function jpeg(b) {\n    let p = 2, width, height, sawScan = false, ended = false;\n    while (p \u003c b.length) {\n      if (b[p++] !== 255) fail(\"invalid_image\");\n      while (b[p] === 255) p++;\n      const marker = b[p++];\n      if (marker === 217) {\n        ended = p === b.length;\n        break;\n      }\n      if (marker === void 0 || marker === 0 || marker === 216 || marker >= 208 && marker \u003c= 215) fail(\"invalid_image\");\n      if (p + 2 > b.length) fail(\"invalid_image\");\n      const size = u16be(b, p);\n      if (size \u003c 2 || p + size > b.length) fail(\"invalid_image\");\n      if ([192, 193, 194, 195, 197, 198, 199, 201, 202, 203, 205, 206, 207].includes(marker)) {\n        if (size \u003c 8) fail(\"invalid_image\");\n        const h = u16be(b, p + 3), w = u16be(b, p + 5), channels = b[p + 7];\n        if (!channels || channels > 4 || size !== 8 + 3 * channels || width && (width !== w || height !== h)) fail(\"invalid_image\");\n        width = w;\n        height = h;\n        dimensions(width, height);\n      }\n      p += size;\n      if (marker === 218) {\n        if (!width) fail(\"invalid_image\");\n        sawScan = true;\n        while (p \u003c b.length) {\n          if (b[p] !== 255) {\n            p++;\n            continue;\n          }\n          if (b[p + 1] === 0 || b[p + 1] >= 208 && b[p + 1] \u003c= 215) {\n            p += 2;\n            continue;\n          }\n          break;\n        }\n      }\n    }\n    if (!ended || !sawScan || !width) fail(\"invalid_image\");\n    return dimensions(width, height);\n  }\n  function webp(b) {\n    if (b.length \u003c 20 || u32le(b, 4) + 8 !== b.length) fail(\"invalid_image\");\n    let p = 12, width, height, bitWidth, bitHeight, frames = 0, animation = false, image = false;\n    while (p + 8 \u003c= b.length) {\n      const type = ascii(b, p, 4), size = u32le(b, p + 4), data = p + 8, end = data + size;\n      if (end + (size & 1) > b.length) fail(\"invalid_image\");\n      if (type === \"VP8X\") {\n        if (p !== 12 || size !== 10 || b[data] & 193 || b[data + 1] || b[data + 2] || b[data + 3]) fail(\"invalid_image\");\n        width = u24le(b, data + 4) + 1;\n        height = u24le(b, data + 7) + 1;\n        animation = Boolean(b[data] & 2);\n        dimensions(width, height);\n      } else if (type === \"VP8 \") {\n        if (image || size \u003c 10 || b[data] & 1 || b[data + 3] !== 157 || b[data + 4] !== 1 || b[data + 5] !== 42) fail(\"invalid_image\");\n        bitWidth = u16le(b, data + 6) & 16383;\n        bitHeight = u16le(b, data + 8) & 16383;\n        image = true;\n      } else if (type === \"VP8L\") {\n        if (image || size \u003c 5 || b[data] !== 47 || b[data + 4] >> 5) fail(\"invalid_image\");\n        bitWidth = 1 + b[data + 1] + ((b[data + 2] & 63) \u003c\u003c 8);\n        bitHeight = 1 + (b[data + 2] >> 6) + (b[data + 3] \u003c\u003c 2) + ((b[data + 4] & 15) \u003c\u003c 10);\n        image = true;\n      } else if (type === \"ANMF\") {\n        if (!animation || !width || size \u003c 16) fail(\"invalid_image\");\n        const x = 2 * u24le(b, data), y = 2 * u24le(b, data + 3), w = 1 + u24le(b, data + 6), h = 1 + u24le(b, data + 9);\n        if (x + w > width || y + h > height) fail(\"invalid_image\");\n        frames++;\n        dimensions(width, height, frames);\n      }\n      p = end + (size & 1);\n    }\n    if (p !== b.length || (animation ? !frames || image : !image)) fail(\"invalid_image\");\n    if (!animation) {\n      if (width && (width !== bitWidth || height !== bitHeight)) fail(\"invalid_image\");\n      width = bitWidth;\n      height = bitHeight;\n    }\n    return { ...dimensions(width, height, frames || 1), animated: animation };\n  }\n  function decodeImageInput(source) {\n    if (typeof source !== \"string\") fail(\"empty_input\");\n    if (source.length > LIMITS.encodedChars) fail(\"input_limit\");\n    if (!source.replace(/[\\t\\n\\f\\r ]/g, \"\")) fail(\"empty_input\");\n    let payload = source.replace(/^[\\t\\n\\f\\r ]+|[\\t\\n\\f\\r ]+$/g, \"\"), declared = null;\n    if (/^data:/i.test(payload)) {\n      const match = /^data:([^;,]+);base64,/i.exec(payload);\n      if (!match) fail(\"invalid_data_uri\");\n      declared = match[1].toLowerCase();\n      if (![\"image/png\", \"image/jpeg\", \"image/gif\", \"image/webp\"].includes(declared)) fail(\"unsupported_format\");\n      payload = payload.slice(match[0].length);\n    }\n    const base64 = payload.replace(/[\\t\\n\\f\\r ]/g, \"\");\n    if (!base64 || base64.length % 4) fail(\"invalid_base64\");\n    const alphabet = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\";\n    const padding = base64.endsWith(\"==\") ? 2 : base64.endsWith(\"=\") ? 1 : 0;\n    for (let i = 0; i \u003c base64.length - padding; i++) if (alphabet.indexOf(base64[i]) \u003c 0) fail(\"invalid_base64\");\n    if (base64.endsWith(\"==\") && alphabet.indexOf(base64.at(-3)) & 15 || base64.endsWith(\"=\") && !base64.endsWith(\"==\") && alphabet.indexOf(base64.at(-2)) & 3) fail(\"invalid_base64\");\n    const length = base64.length / 4 * 3 - (base64.endsWith(\"==\") ? 2 : base64.endsWith(\"=\") ? 1 : 0);\n    if (length > LIMITS.decodedBytes) fail(\"decoded_limit\");\n    let binary;\n    try {\n      binary = atob(base64);\n    } catch {\n      fail(\"invalid_base64\");\n    }\n    const bytes = new Uint8Array(binary.length);\n    for (let i = 0; i \u003c binary.length; i++) bytes[i] = binary.charCodeAt(i);\n    let mime, format, size;\n    if (bytes.length >= 8 && bytes[0] === 137 && ascii(bytes, 1, 3) === \"PNG\" && bytes[4] === 13 && bytes[5] === 10 && bytes[6] === 26 && bytes[7] === 10) {\n      mime = \"image/png\";\n      format = \"PNG\";\n      size = png(bytes);\n    } else if (bytes[0] === 255 && bytes[1] === 216) {\n      mime = \"image/jpeg\";\n      format = \"JPEG\";\n      size = jpeg(bytes);\n    } else if ([\"GIF87a\", \"GIF89a\"].includes(ascii(bytes, 0, 6))) {\n      mime = \"image/gif\";\n      format = \"GIF\";\n      size = gif(bytes);\n    } else if (ascii(bytes, 0, 4) === \"RIFF\" && ascii(bytes, 8, 4) === \"WEBP\") {\n      mime = \"image/webp\";\n      format = \"WebP\";\n      size = webp(bytes);\n    } else fail(\"non_image\");\n    if (declared && declared !== mime) fail(\"mime_mismatch\");\n    return { bytes, mime, format, ...size, byteLength: bytes.length, base64 };\n  }\n\n  // tools/google-colab-base64-decoder/vendor/image-widget/worker.mjs\n  self.onmessage = ({ data }) => {\n    const { id, source } = data ?? {};\n    try {\n      const result = decodeImageInput(source);\n      self.postMessage({ id, result }, [result.bytes.buffer]);\n    } catch (error) {\n      self.postMessage({ id, error: serializeError(error) });\n    }\n  };\n})();\n"],{type:'text/javascript'}));</script>
+<script>(() => {
+  // tools/google-colab-base64-decoder/vendor/image-widget/core.mjs
+  var LIMITS = Object.freeze({ encodedChars: 8 * 1024 * 1024, decodedBytes: 6 * 1024 * 1024, dimension: 8192, pixels: 16 * 1024 * 1024, frames: 100, timeoutMs: 2e3 });
+  var SAMPLE_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGUlEQVR4nGN47+LyX2Bn438G66Zv/xmAAABPQQdyti71xwAAAABJRU5ErkJggg==";
+  var ERROR_CODES = Object.freeze(["empty_input", "input_limit", "invalid_data_uri", "unsupported_format", "invalid_base64", "decoded_limit", "non_image", "mime_mismatch", "invalid_image", "image_dimensions", "pixel_limit", "frame_limit", "dimension_mismatch", "image_decode_error", "worker_unavailable", "worker_error", "timeout", "cancelled", "clipboard_unavailable", "download_unavailable", "internal_error"]);
+  var Base64ImageError = class extends Error {
+    constructor(code) {
+      super(code);
+      this.name = "Base64ImageError";
+      this.code = ERROR_CODES.includes(code) ? code : "internal_error";
+    }
+  };
+  var serializeError = (error) => ({ code: ERROR_CODES.includes(error?.code) ? error.code : "internal_error" });
+  var crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+    let c = n;
+    for (let i = 0; i < 8; i++) c = c >>> 1 ^ (c & 1 ? 3988292384 : 0);
+    return c >>> 0;
+  });
+
+  // tools/google-colab-base64-decoder/vendor/image-widget/runner.mjs
+  var Base64ImageRunner = class {
+    constructor({ WorkerClass = globalThis.Worker, timeoutMs = LIMITS.timeoutMs } = {}) {
+      this.WorkerClass = WorkerClass;
+      this.timeoutMs = timeoutMs;
+      this.sequence = 0;
+      this.pending = null;
+    }
+    cancel() {
+      this.pending?.finish(new Base64ImageError("cancelled"));
+    }
+    run(source) {
+      this.cancel();
+      if (typeof source !== "string") return Promise.reject(new Base64ImageError("empty_input"));
+      if (source.length > LIMITS.encodedChars) return Promise.reject(new Base64ImageError("input_limit"));
+      const id = ++this.sequence;
+      return new Promise((resolve, reject) => {
+        if (typeof this.WorkerClass !== "function") {
+          reject(new Base64ImageError("worker_unavailable"));
+          return;
+        }
+        let worker;
+        try {
+          worker = new this.WorkerClass(window.__dthImageWorkerUrl, { type: "classic" });
+        } catch {
+          reject(new Base64ImageError("worker_unavailable"));
+          return;
+        }
+        let done = false, timer;
+        const finish = (error, result) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          worker.onmessage = null;
+          worker.onerror = null;
+          worker.onmessageerror = null;
+          try {
+            worker.terminate();
+          } catch {
+          }
+          if (this.pending?.id === id) this.pending = null;
+          error ? reject(error) : resolve(result);
+        };
+        this.pending = { id, finish };
+        timer = setTimeout(() => finish(new Base64ImageError("timeout")), this.timeoutMs);
+        worker.onmessage = ({ data }) => {
+          if (data?.id !== id) return;
+          if (data.error) finish(new Base64ImageError(data.error.code));
+          else if (data.result?.bytes instanceof Uint8Array) finish(null, data.result);
+          else finish(new Base64ImageError("worker_error"));
+        };
+        worker.onerror = (event) => {
+          event.preventDefault?.();
+          finish(new Base64ImageError("worker_error"));
+        };
+        worker.onmessageerror = () => finish(new Base64ImageError("worker_error"));
+        try {
+          worker.postMessage({ id, source });
+        } catch {
+          finish(new Base64ImageError("worker_error"));
+        }
+      });
+    }
+  };
+
+  // tools/google-colab-base64-decoder/vendor/image-widget/locales.mjs
+  var TEXT = {
+    en: {
+      title: "Base64 to Image",
+      eyebrow: "From encoded data to a real image",
+      subtitle: "Paste Base64 or an image Data URI, then decode and review locally.",
+      theme: "Theme",
+      themeAria: "Switch color theme",
+      inputHeading: "Encoded image",
+      localBadge: "Local processing",
+      load: "Load PNG example",
+      clear: "Clear",
+      inputLabel: "Base64 or image Data URI",
+      inputHelp: "PNG, JPEG, GIF or WebP only. ASCII whitespace is ignored. Use standard Base64 with padding; URL-safe Base64 and SVG are not supported. The example fills the input without running.",
+      options: "Preview options",
+      background: "Preview background",
+      checker: "Checkerboard",
+      light: "Light",
+      dark: "Dark",
+      backgroundHelp: "Changes only the preview background. Image bytes stay unchanged.",
+      decode: "Decode image",
+      cancel: "Cancel",
+      shortcut: "Ctrl / \u2318 + Enter",
+      resultHeading: "Result",
+      notDecoded: "Not decoded",
+      initial: "Paste encoded image data or load the example, then choose Decode image.",
+      previewAria: "Decoded image preview",
+      previewAlt: "Decoded image",
+      formatLabel: "Format",
+      mimeLabel: "MIME type",
+      dimensionsLabel: "Dimensions",
+      bytesLabel: "File bytes",
+      animation: "This image may animate. Original bytes, animation and metadata are retained.",
+      outputLabel: "Normalized image Data URI",
+      copy: "Copy Data URI",
+      download: "Download image",
+      rulesTitle: "Formats, limits and privacy",
+      formatRule: "The tool checks image signatures and dimensions, then asks this browser to decode the image. A matching header alone is not a successful result. Unsupported or malformed data has no exportable result.",
+      limitsRule: "Limits: 8 MiB of input characters including whitespace and the Data URI header, 6 MiB decoded bytes, 8192 pixels per side, 16,777,216 canvas pixels across all animation frames, 100 frames and two-second worker and browser-decode deadlines.",
+      preserveRule: "Download preserves original image bytes; it does not re-encode, resize, sanitize or remove metadata. GIF, WebP and PNG may animate. This is not a security or malware scan.",
+      privacyRule: "Input and image data stay in this tab. The tool has no uploads, URL fetching or stored history. Clipboard and download run only when you choose them.",
+      changed: "Input changed. Decode again to create a current result.",
+      prepared: "PNG example loaded. Choose Decode image to run.",
+      running: "Checking Base64 and decoding the image\u2026",
+      completed: "Image decoded. Review the preview and file details before exporting.",
+      done: "Decoded",
+      noResult: "No image result",
+      cancelled: "Cancelled",
+      cancelledHelp: "Processing cancelled. Choose Decode image to try again.",
+      copying: "Copying Data URI\u2026",
+      copied: "Data URI copied.",
+      copyFailed: "Clipboard access failed. Select the readonly Data URI and copy it manually.",
+      downloaded: "Download requested. Check your browser downloads.",
+      downloadFailed: "The browser could not start the download.",
+      bytesValue: "{value} bytes",
+      dimensionsValue: "{width} \xD7 {height} px"
+    },
+    ru: {
+      title: "Base64 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0443",
+      eyebrow: "\u041E\u0442 \u0437\u0430\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445 \u043A \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044E",
+      subtitle: "\u0412\u0441\u0442\u0430\u0432\u044C\u0442\u0435 Base64 \u0438\u043B\u0438 Data URI \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F, \u0437\u0430\u0442\u0435\u043C \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u0443\u0439\u0442\u0435 \u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.",
+      theme: "\u0422\u0435\u043C\u0430",
+      themeAria: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0446\u0432\u0435\u0442\u043E\u0432\u0443\u044E \u0442\u0435\u043C\u0443",
+      inputHeading: "\u0417\u0430\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
+      localBadge: "\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435",
+      load: "\u0417\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C PNG-\u043F\u0440\u0438\u043C\u0435\u0440",
+      clear: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C",
+      inputLabel: "Base64 \u0438\u043B\u0438 Data URI \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
+      inputHelp: "\u0422\u043E\u043B\u044C\u043A\u043E PNG, JPEG, GIF \u0438\u043B\u0438 WebP. \u041F\u0440\u043E\u0431\u0435\u043B\u044C\u043D\u044B\u0435 \u0441\u0438\u043C\u0432\u043E\u043B\u044B ASCII \u0438\u0433\u043D\u043E\u0440\u0438\u0440\u0443\u044E\u0442\u0441\u044F. \u041D\u0443\u0436\u0435\u043D \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0439 Base64 \u0441 \u0434\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435\u043C \xAB=\xBB; Base64URL \u0438 SVG \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0442\u0441\u044F. \u041F\u0440\u0438\u043C\u0435\u0440 \u0437\u0430\u043F\u043E\u043B\u043D\u044F\u0435\u0442 \u043F\u043E\u043B\u0435, \u043D\u043E \u043D\u0435 \u0437\u0430\u043F\u0443\u0441\u043A\u0430\u0435\u0442 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443.",
+      options: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430",
+      background: "\u0424\u043E\u043D \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430",
+      checker: "\u0428\u0430\u0445\u043C\u0430\u0442\u043D\u044B\u0439",
+      light: "\u0421\u0432\u0435\u0442\u043B\u044B\u0439",
+      dark: "\u0422\u0451\u043C\u043D\u044B\u0439",
+      backgroundHelp: "\u041C\u0435\u043D\u044F\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0444\u043E\u043D \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430. \u0411\u0430\u0439\u0442\u044B \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F.",
+      decode: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
+      cancel: "\u041E\u0442\u043C\u0435\u043D\u0430",
+      shortcut: "Ctrl / \u2318 + Enter",
+      resultHeading: "\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442",
+      notDecoded: "\u041D\u0435 \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043E",
+      initial: "\u0412\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0437\u0430\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0438\u043B\u0438 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u0435 \u043F\u0440\u0438\u043C\u0435\u0440, \u0437\u0430\u0442\u0435\u043C \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\xBB.",
+      previewAria: "\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u0433\u043E \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
+      previewAlt: "\u0414\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
+      formatLabel: "\u0424\u043E\u0440\u043C\u0430\u0442",
+      mimeLabel: "\u0422\u0438\u043F MIME",
+      dimensionsLabel: "\u0420\u0430\u0437\u043C\u0435\u0440\u044B",
+      bytesLabel: "\u0411\u0430\u0439\u0442\u044B \u0444\u0430\u0439\u043B\u0430",
+      animation: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0430\u043D\u0438\u043C\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u043C. \u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u0431\u0430\u0439\u0442\u044B, \u0430\u043D\u0438\u043C\u0430\u0446\u0438\u044F \u0438 \u043C\u0435\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F.",
+      outputLabel: "\u041D\u043E\u0440\u043C\u0430\u043B\u0438\u0437\u043E\u0432\u0430\u043D\u043D\u044B\u0439 Data URI \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
+      copy: "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C Data URI",
+      download: "\u0421\u043A\u0430\u0447\u0430\u0442\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
+      rulesTitle: "\u0424\u043E\u0440\u043C\u0430\u0442\u044B, \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F \u0438 \u043F\u0440\u0438\u0432\u0430\u0442\u043D\u043E\u0441\u0442\u044C",
+      formatRule: "\u0418\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u0442 \u0441\u0438\u0433\u043D\u0430\u0442\u0443\u0440\u0443 \u0438 \u0440\u0430\u0437\u043C\u0435\u0440\u044B, \u0437\u0430\u0442\u0435\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u0443\u0435\u0442 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435. \u041E\u0434\u043D\u043E\u0433\u043E \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0435\u0433\u043E \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E \u0434\u043B\u044F \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u0433\u043E \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430. \u041D\u0435\u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u043C\u044B\u0435 \u0438\u043B\u0438 \u043D\u0435\u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u043D\u0435\u043B\u044C\u0437\u044F \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C.",
+      limitsRule: "\u041E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F: 8 \u041C\u0438\u0411 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432 \u0432\u0432\u043E\u0434\u0430 \u0432\u043C\u0435\u0441\u0442\u0435 \u0441 \u043F\u0440\u043E\u0431\u0435\u043B\u0430\u043C\u0438 \u0438 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u043C Data URI, 6 \u041C\u0438\u0411 \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u0431\u0430\u0439\u0442\u043E\u0432, 8192 \u043F\u0438\u043A\u0441\u0435\u043B\u044F \u043F\u043E \u043A\u0430\u0436\u0434\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u0435, 16 777 216 \u043F\u0438\u043A\u0441\u0435\u043B\u0435\u0439 \u0445\u043E\u043B\u0441\u0442\u0430 \u0441\u0443\u043C\u043C\u0430\u0440\u043D\u043E \u043F\u043E \u043A\u0430\u0434\u0440\u0430\u043C \u0430\u043D\u0438\u043C\u0430\u0446\u0438\u0438, 100 \u043A\u0430\u0434\u0440\u043E\u0432 \u0438 \u043F\u043E \u0434\u0432\u0435 \u0441\u0435\u043A\u0443\u043D\u0434\u044B \u043D\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u0432 worker \u0438 \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u043E\u043C.",
+      preserveRule: "\u0421\u043A\u0430\u0447\u0438\u0432\u0430\u043D\u0438\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442 \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u0431\u0430\u0439\u0442\u044B \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F: \u0431\u0435\u0437 \u043F\u0435\u0440\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F, \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u0440\u0430\u0437\u043C\u0435\u0440\u043E\u0432, \u043E\u0447\u0438\u0441\u0442\u043A\u0438 \u0438\u043B\u0438 \u0443\u0434\u0430\u043B\u0435\u043D\u0438\u044F \u043C\u0435\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0445. GIF, WebP \u0438 PNG \u043C\u043E\u0433\u0443\u0442 \u0431\u044B\u0442\u044C \u0430\u043D\u0438\u043C\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u043C\u0438. \u042D\u0442\u043E \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0441\u0442\u0438 \u0438\u043B\u0438 \u0432\u0440\u0435\u0434\u043E\u043D\u043E\u0441\u043D\u043E\u0433\u043E \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0433\u043E.",
+      privacyRule: "\u0412\u0432\u043E\u0434 \u0438 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u0432 \u044D\u0442\u043E\u0439 \u0432\u043A\u043B\u0430\u0434\u043A\u0435. \u041D\u0435\u0442 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440, \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u044F \u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E URL \u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u043E\u0439 \u0438\u0441\u0442\u043E\u0440\u0438\u0438. \u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0438 \u0441\u043A\u0430\u0447\u0438\u0432\u0430\u043D\u0438\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u044F\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E \u0432\u0430\u0448\u0435\u0439 \u043A\u043E\u043C\u0430\u043D\u0434\u0435.",
+      changed: "\u0412\u0432\u043E\u0434 \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u0441\u044F. \u0414\u0435\u043A\u043E\u0434\u0438\u0440\u0443\u0439\u0442\u0435 \u0437\u0430\u043D\u043E\u0432\u043E, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0439 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442.",
+      prepared: "PNG-\u043F\u0440\u0438\u043C\u0435\u0440 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043D. \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\xBB \u0434\u043B\u044F \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438.",
+      running: "\u041F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u043C Base64 \u0438 \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u0443\u0435\u043C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u2026",
+      completed: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043E. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u0438 \u0434\u0430\u043D\u043D\u044B\u0435 \u0444\u0430\u0439\u043B\u0430 \u043F\u0435\u0440\u0435\u0434 \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u043E\u043C.",
+      done: "\u0414\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043E",
+      noResult: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u043D\u0435 \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043E",
+      cancelled: "\u041E\u0442\u043C\u0435\u043D\u0435\u043D\u043E",
+      cancelledHelp: "\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043E\u0442\u043C\u0435\u043D\u0435\u043D\u0430. \u0414\u043B\u044F \u043F\u043E\u0432\u0442\u043E\u0440\u0430 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\xBB.",
+      copying: "\u041A\u043E\u043F\u0438\u0440\u0443\u0435\u043C Data URI\u2026",
+      copied: "Data URI \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D.",
+      copyFailed: "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u0431\u0443\u0444\u0435\u0440\u0443 \u043E\u0431\u043C\u0435\u043D\u0430. \u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 Data URI \u0432 \u043F\u043E\u043B\u0435 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430 \u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u0432\u0440\u0443\u0447\u043D\u0443\u044E.",
+      downloaded: "\u0421\u043A\u0430\u0447\u0438\u0432\u0430\u043D\u0438\u0435 \u0437\u0430\u043F\u0440\u043E\u0448\u0435\u043D\u043E. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430.",
+      downloadFailed: "\u0411\u0440\u0430\u0443\u0437\u0435\u0440\u0443 \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043D\u0430\u0447\u0430\u0442\u044C \u0441\u043A\u0430\u0447\u0438\u0432\u0430\u043D\u0438\u0435.",
+      bytesValue: "{value} \u0431\u0430\u0439\u0442",
+      dimensionsValue: "{width} \xD7 {height} \u043F\u0438\u043A\u0441."
+    },
+    hi: {
+      title: "Base64 \u0938\u0947 \u0907\u092E\u0947\u091C",
+      eyebrow: "\u090F\u0928\u094D\u0915\u094B\u0921 \u0915\u093F\u090F \u0917\u090F \u0921\u0947\u091F\u093E \u0938\u0947 \u0905\u0938\u0932\u0940 \u0907\u092E\u0947\u091C \u0924\u0915",
+      subtitle: "Base64 \u092F\u093E \u0907\u092E\u0947\u091C Data URI \u092A\u0947\u0938\u094D\u091F \u0915\u0930\u0947\u0902, \u092B\u093F\u0930 \u0907\u0938\u0940 \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u092E\u0947\u0902 \u0921\u093F\u0915\u094B\u0921 \u0915\u0930\u0915\u0947 \u092A\u0930\u093F\u0923\u093E\u092E \u091C\u093E\u0901\u091A\u0947\u0902\u0964",
+      theme: "\u0925\u0940\u092E",
+      themeAria: "\u0930\u0902\u0917 \u0915\u0940 \u0925\u0940\u092E \u092C\u0926\u0932\u0947\u0902",
+      inputHeading: "\u090F\u0928\u094D\u0915\u094B\u0921 \u0915\u0940 \u0917\u0908 \u0907\u092E\u0947\u091C",
+      localBadge: "\u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u092E\u0947\u0902 \u092A\u094D\u0930\u094B\u0938\u0947\u0938\u093F\u0902\u0917",
+      load: "PNG \u0909\u0926\u093E\u0939\u0930\u0923 \u0932\u094B\u0921 \u0915\u0930\u0947\u0902",
+      clear: "\u0938\u093E\u092B\u093C \u0915\u0930\u0947\u0902",
+      inputLabel: "Base64 \u092F\u093E \u0907\u092E\u0947\u091C Data URI",
+      inputHelp: "\u0938\u093F\u0930\u094D\u092B\u093C PNG, JPEG, GIF \u092F\u093E WebP\u0964 ASCII \u0915\u0947 \u0916\u093E\u0932\u0940 \u0938\u094D\u0925\u093E\u0928 \u0905\u0928\u0926\u0947\u0916\u0947 \u0915\u093F\u090F \u091C\u093E\u0924\u0947 \u0939\u0948\u0902\u0964 \u092A\u0948\u0921\u093F\u0902\u0917 \u0935\u093E\u0932\u093E \u092E\u093E\u0928\u0915 Base64 \u0921\u093E\u0932\u0947\u0902; Base64URL \u0914\u0930 SVG \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u0928\u0939\u0940\u0902 \u0939\u0948\u0902\u0964 \u0909\u0926\u093E\u0939\u0930\u0923 \u0938\u093F\u0930\u094D\u092B\u093C \u092B\u093C\u0940\u0932\u094D\u0921 \u092D\u0930\u0924\u093E \u0939\u0948, \u092A\u094D\u0930\u094B\u0938\u0947\u0938\u093F\u0902\u0917 \u0936\u0941\u0930\u0942 \u0928\u0939\u0940\u0902 \u0915\u0930\u0924\u093E\u0964",
+      options: "\u092A\u094D\u0930\u0940\u0935\u094D\u092F\u0942 \u0915\u0947 \u0935\u093F\u0915\u0932\u094D\u092A",
+      background: "\u092A\u094D\u0930\u0940\u0935\u094D\u092F\u0942 \u0915\u093E \u092C\u0948\u0915\u0917\u094D\u0930\u093E\u0909\u0902\u0921",
+      checker: "\u091A\u094C\u0916\u093E\u0928\u0947",
+      light: "\u0939\u0932\u094D\u0915\u093E",
+      dark: "\u0917\u0939\u0930\u093E",
+      backgroundHelp: "\u0938\u093F\u0930\u094D\u092B\u093C \u092A\u094D\u0930\u0940\u0935\u094D\u092F\u0942 \u0915\u093E \u092C\u0948\u0915\u0917\u094D\u0930\u093E\u0909\u0902\u0921 \u092C\u0926\u0932\u0924\u093E \u0939\u0948\u0964 \u0907\u092E\u0947\u091C \u0915\u0947 \u092C\u093E\u0907\u091F \u0928\u0939\u0940\u0902 \u092C\u0926\u0932\u0924\u0947\u0964",
+      decode: "\u0907\u092E\u0947\u091C \u0921\u093F\u0915\u094B\u0921 \u0915\u0930\u0947\u0902",
+      cancel: "\u0930\u0926\u094D\u0926 \u0915\u0930\u0947\u0902",
+      shortcut: "Ctrl / \u2318 + Enter",
+      resultHeading: "\u092A\u0930\u093F\u0923\u093E\u092E",
+      notDecoded: "\u0905\u092D\u0940 \u0921\u093F\u0915\u094B\u0921 \u0928\u0939\u0940\u0902 \u0939\u0941\u0908",
+      initial: "\u090F\u0928\u094D\u0915\u094B\u0921 \u0915\u0940 \u0917\u0908 \u0907\u092E\u0947\u091C \u092A\u0947\u0938\u094D\u091F \u0915\u0930\u0947\u0902 \u092F\u093E \u0909\u0926\u093E\u0939\u0930\u0923 \u0932\u094B\u0921 \u0915\u0930\u0947\u0902, \u092B\u093F\u0930 \xAB\u0907\u092E\u0947\u091C \u0921\u093F\u0915\u094B\u0921 \u0915\u0930\u0947\u0902\xBB \u091A\u0941\u0928\u0947\u0902\u0964",
+      previewAria: "\u0921\u093F\u0915\u094B\u0921 \u0915\u0940 \u0917\u0908 \u0907\u092E\u0947\u091C \u0915\u093E \u092A\u094D\u0930\u0940\u0935\u094D\u092F\u0942",
+      previewAlt: "\u0921\u093F\u0915\u094B\u0921 \u0915\u0940 \u0917\u0908 \u0907\u092E\u0947\u091C",
+      formatLabel: "\u092B\u093C\u0949\u0930\u094D\u092E\u0948\u091F",
+      mimeLabel: "MIME \u092A\u094D\u0930\u0915\u093E\u0930",
+      dimensionsLabel: "\u0906\u0915\u093E\u0930",
+      bytesLabel: "\u092B\u093C\u093E\u0907\u0932 \u0915\u0947 \u092C\u093E\u0907\u091F",
+      animation: "\u092F\u0939 \u0907\u092E\u0947\u091C \u090F\u0928\u093F\u092E\u0947\u091F \u0939\u094B \u0938\u0915\u0924\u0940 \u0939\u0948\u0964 \u092E\u0942\u0932 \u092C\u093E\u0907\u091F, \u090F\u0928\u093F\u092E\u0947\u0936\u0928 \u0914\u0930 \u092E\u0947\u091F\u093E\u0921\u0947\u091F\u093E \u092C\u0928\u0947 \u0930\u0939\u0924\u0947 \u0939\u0948\u0902\u0964",
+      outputLabel: "\u0907\u092E\u0947\u091C \u0915\u093E \u092E\u093E\u0928\u0915 Data URI",
+      copy: "Data URI \u0915\u0949\u092A\u0940 \u0915\u0930\u0947\u0902",
+      download: "\u0907\u092E\u0947\u091C \u0921\u093E\u0909\u0928\u0932\u094B\u0921 \u0915\u0930\u0947\u0902",
+      rulesTitle: "\u092B\u093C\u0949\u0930\u094D\u092E\u0948\u091F, \u0938\u0940\u092E\u093E\u090F\u0901 \u0914\u0930 \u0917\u094B\u092A\u0928\u0940\u092F\u0924\u093E",
+      formatRule: "\u091F\u0942\u0932 \u092A\u0939\u0932\u0947 \u0907\u092E\u0947\u091C \u0915\u0947 \u0938\u093F\u0917\u094D\u0928\u0947\u091A\u0930 \u0914\u0930 \u0906\u0915\u093E\u0930 \u091C\u093E\u0901\u091A\u0924\u093E \u0939\u0948, \u092B\u093F\u0930 \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u0907\u092E\u0947\u091C \u0921\u093F\u0915\u094B\u0921 \u0915\u0930\u0924\u093E \u0939\u0948\u0964 \u0938\u093F\u0930\u094D\u092B\u093C \u0938\u0939\u0940 \u0926\u093F\u0916\u0928\u0947 \u0935\u093E\u0932\u093E \u0939\u0947\u0921\u0930 \u0938\u092B\u0932 \u092A\u0930\u093F\u0923\u093E\u092E \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0905\u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u092F\u093E \u0917\u0932\u0924 \u0921\u0947\u091F\u093E \u090F\u0915\u094D\u0938\u092A\u094B\u0930\u094D\u091F \u0928\u0939\u0940\u0902 \u0915\u093F\u092F\u093E \u091C\u093E\u0924\u093E\u0964",
+      limitsRule: "\u0938\u0940\u092E\u093E\u090F\u0901: \u0916\u093E\u0932\u0940 \u0938\u094D\u0925\u093E\u0928 \u0914\u0930 Data URI \u0939\u0947\u0921\u0930 \u0938\u0939\u093F\u0924 8 MiB \u0907\u0928\u092A\u0941\u091F \u0905\u0915\u094D\u0937\u0930, 6 MiB \u0921\u093F\u0915\u094B\u0921 \u0915\u093F\u090F \u0917\u090F \u092C\u093E\u0907\u091F, \u0939\u0930 \u0913\u0930 \u0905\u0927\u093F\u0915\u0924\u092E 8192 \u092A\u093F\u0915\u094D\u0938\u0947\u0932, \u090F\u0928\u093F\u092E\u0947\u0936\u0928 \u0915\u0947 \u0938\u092D\u0940 \u092B\u093C\u094D\u0930\u0947\u092E \u092E\u093F\u0932\u093E\u0915\u0930 16,777,216 \u0915\u0948\u0928\u0935\u093E\u0938 \u092A\u093F\u0915\u094D\u0938\u0947\u0932, 100 \u092B\u093C\u094D\u0930\u0947\u092E, \u0914\u0930 worker \u0935 \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u0921\u093F\u0915\u094B\u0921 \u0915\u0947 \u0932\u093F\u090F \u0926\u094B-\u0926\u094B \u0938\u0947\u0915\u0902\u0921\u0964",
+      preserveRule: "\u0921\u093E\u0909\u0928\u0932\u094B\u0921 \u092E\u0947\u0902 \u0907\u092E\u0947\u091C \u0915\u0947 \u092E\u0942\u0932 \u092C\u093E\u0907\u091F \u0930\u0939\u0924\u0947 \u0939\u0948\u0902\u0964 \u0926\u094B\u092C\u093E\u0930\u093E \u090F\u0928\u094D\u0915\u094B\u0921\u093F\u0902\u0917, \u0906\u0915\u093E\u0930 \u092C\u0926\u0932\u0928\u093E, \u0938\u092B\u093C\u093E\u0908 \u092F\u093E \u092E\u0947\u091F\u093E\u0921\u0947\u091F\u093E \u0939\u091F\u093E\u0928\u093E \u0928\u0939\u0940\u0902 \u0939\u094B\u0924\u093E\u0964 GIF, WebP \u0914\u0930 PNG \u090F\u0928\u093F\u092E\u0947\u091F \u0939\u094B \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964 \u092F\u0939 \u0938\u0941\u0930\u0915\u094D\u0937\u093E \u092F\u093E \u092E\u0948\u0932\u0935\u0947\u092F\u0930 \u0915\u0940 \u091C\u093E\u0901\u091A \u0928\u0939\u0940\u0902 \u0939\u0948\u0964",
+      privacyRule: "\u0907\u0928\u092A\u0941\u091F \u0914\u0930 \u0907\u092E\u0947\u091C \u0907\u0938\u0940 \u091F\u0948\u092C \u092E\u0947\u0902 \u0930\u0939\u0924\u0947 \u0939\u0948\u0902\u0964 \u0938\u0930\u094D\u0935\u0930 \u092A\u0930 \u0905\u092A\u0932\u094B\u0921, URL \u0938\u0947 \u0921\u0947\u091F\u093E \u0932\u0947\u0928\u093E \u092F\u093E \u0907\u0924\u093F\u0939\u093E\u0938 \u0938\u0939\u0947\u091C\u0928\u093E \u0928\u0939\u0940\u0902 \u0939\u094B\u0924\u093E\u0964 \u0915\u0949\u092A\u0940 \u0914\u0930 \u0921\u093E\u0909\u0928\u0932\u094B\u0921 \u0938\u093F\u0930\u094D\u092B\u093C \u0906\u092A\u0915\u0947 \u091A\u0941\u0928\u0928\u0947 \u092A\u0930 \u0939\u094B\u0924\u0947 \u0939\u0948\u0902\u0964",
+      changed: "\u0907\u0928\u092A\u0941\u091F \u092C\u0926\u0932 \u0917\u092F\u093E \u0939\u0948\u0964 \u0928\u092F\u093E \u092A\u0930\u093F\u0923\u093E\u092E \u092A\u093E\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u092B\u093F\u0930 \u0938\u0947 \u0921\u093F\u0915\u094B\u0921 \u0915\u0930\u0947\u0902\u0964",
+      prepared: "PNG \u0909\u0926\u093E\u0939\u0930\u0923 \u0932\u094B\u0921 \u0939\u094B \u0917\u092F\u093E\u0964 \u092A\u094D\u0930\u094B\u0938\u0947\u0938 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \xAB\u0907\u092E\u0947\u091C \u0921\u093F\u0915\u094B\u0921 \u0915\u0930\u0947\u0902\xBB \u091A\u0941\u0928\u0947\u0902\u0964",
+      running: "Base64 \u091C\u093E\u0901\u091A \u0930\u0939\u0947 \u0939\u0948\u0902 \u0914\u0930 \u0907\u092E\u0947\u091C \u0921\u093F\u0915\u094B\u0921 \u0915\u0930 \u0930\u0939\u0947 \u0939\u0948\u0902\u2026",
+      completed: "\u0907\u092E\u0947\u091C \u0921\u093F\u0915\u094B\u0921 \u0939\u094B \u0917\u0908\u0964 \u090F\u0915\u094D\u0938\u092A\u094B\u0930\u094D\u091F \u0938\u0947 \u092A\u0939\u0932\u0947 \u092A\u094D\u0930\u0940\u0935\u094D\u092F\u0942 \u0914\u0930 \u092B\u093C\u093E\u0907\u0932 \u0915\u0940 \u091C\u093E\u0928\u0915\u093E\u0930\u0940 \u091C\u093E\u0901\u091A\u0947\u0902\u0964",
+      done: "\u0921\u093F\u0915\u094B\u0921 \u0939\u094B \u0917\u0908",
+      noResult: "\u0907\u092E\u0947\u091C \u092A\u0930\u093F\u0923\u093E\u092E \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0940\u0902",
+      cancelled: "\u0930\u0926\u094D\u0926 \u0915\u093F\u092F\u093E \u0917\u092F\u093E",
+      cancelledHelp: "\u092A\u094D\u0930\u094B\u0938\u0947\u0938\u093F\u0902\u0917 \u0930\u0926\u094D\u0926 \u0939\u094B \u0917\u0908\u0964 \u092B\u093F\u0930 \u0915\u094B\u0936\u093F\u0936 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \xAB\u0907\u092E\u0947\u091C \u0921\u093F\u0915\u094B\u0921 \u0915\u0930\u0947\u0902\xBB \u091A\u0941\u0928\u0947\u0902\u0964",
+      copying: "Data URI \u0915\u0949\u092A\u0940 \u0939\u094B \u0930\u0939\u093E \u0939\u0948\u2026",
+      copied: "Data URI \u0915\u0949\u092A\u0940 \u0939\u094B \u0917\u092F\u093E\u0964",
+      copyFailed: "\u0915\u094D\u0932\u093F\u092A\u092C\u094B\u0930\u094D\u0921 \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u092A\u0930\u093F\u0923\u093E\u092E \u0915\u0947 Data URI \u0915\u094B \u091A\u0941\u0928\u0915\u0930 \u0916\u0941\u0926 \u0915\u0949\u092A\u0940 \u0915\u0930\u0947\u0902\u0964",
+      downloaded: "\u0921\u093E\u0909\u0928\u0932\u094B\u0921 \u0915\u093E \u0905\u0928\u0941\u0930\u094B\u0927 \u092D\u0947\u091C\u093E \u0917\u092F\u093E\u0964 \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u0915\u0947 \u0921\u093E\u0909\u0928\u0932\u094B\u0921 \u0926\u0947\u0916\u0947\u0902\u0964",
+      downloadFailed: "\u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u0921\u093E\u0909\u0928\u0932\u094B\u0921 \u0936\u0941\u0930\u0942 \u0928\u0939\u0940\u0902 \u0915\u0930 \u0938\u0915\u093E\u0964",
+      bytesValue: "{value} \u092C\u093E\u0907\u091F",
+      dimensionsValue: "{width} \xD7 {height} \u092A\u093F\u0915\u094D\u0938\u0947\u0932"
+    }
+  };
+  var ERRORS = {
+    en: { empty_input: "Paste Base64 or an image Data URI first.", input_limit: "Input exceeds the 8 MiB character limit.", invalid_data_uri: "Use data:image/png;base64,\u2026 or another supported image MIME type, without extra parameters.", unsupported_format: "Only PNG, JPEG, GIF and WebP Data URIs are supported. SVG is not supported.", invalid_base64: "Invalid standard Base64. Check the alphabet, padding and final bits; Base64URL and percent encoding are not accepted.", decoded_limit: "The decoded file exceeds 6 MiB.", non_image: "The decoded bytes do not identify a supported image.", mime_mismatch: "The Data URI MIME type does not match the actual image format.", invalid_image: "The image structure is malformed or truncated.", image_dimensions: "Image dimensions must be 1\u20138192 pixels per side.", pixel_limit: "The image exceeds the 16,777,216 total canvas-pixel budget, including animation frames.", frame_limit: "Animation exceeds 100 frames or has an invalid frame count.", dimension_mismatch: "Browser-decoded dimensions do not match the image header.", image_decode_error: "This browser could not decode the image. No image result is available.", worker_unavailable: "The image worker could not start. Reload in a browser with module-worker support.", worker_error: "The image worker failed. Try a smaller supported image.", timeout: "Processing exceeded its two-second deadline. Try a smaller image.", cancelled: "Processing was cancelled.", clipboard_unavailable: "Clipboard access failed.", download_unavailable: "The browser could not start the download.", internal_error: "The operation could not be completed. Try a smaller supported image." },
+    ru: { empty_input: "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u0441\u0442\u0430\u0432\u044C\u0442\u0435 Base64 \u0438\u043B\u0438 Data URI \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F.", input_limit: "\u0412\u0432\u043E\u0434 \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0435\u0442 \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0435 8 \u041C\u0438\u0411 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432.", invalid_data_uri: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 data:image/png;base64,\u2026 \u0438\u043B\u0438 \u0434\u0440\u0443\u0433\u043E\u0439 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u043C\u044B\u0439 \u0442\u0438\u043F MIME \u0431\u0435\u0437 \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u043E\u0432.", unsupported_format: "\u041F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E Data URI PNG, JPEG, GIF \u0438 WebP. SVG \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044F.", invalid_base64: "\u041D\u0435\u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u044B\u0439 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0439 Base64. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0430\u043B\u0444\u0430\u0432\u0438\u0442, \u0434\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435 \xAB=\xBB \u0438 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 \u0431\u0438\u0442\u044B; Base64URL \u0438 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u043E\u0435 \u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u043D\u0435 \u043F\u0440\u0438\u043D\u0438\u043C\u0430\u044E\u0442\u0441\u044F.", decoded_limit: "\u0414\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0444\u0430\u0439\u043B \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0435\u0442 6 \u041C\u0438\u0411.", non_image: "\u0414\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0435 \u0431\u0430\u0439\u0442\u044B \u043D\u0435 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u044E\u0442 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u043C\u043E\u043C\u0443 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044E.", mime_mismatch: "\u0422\u0438\u043F MIME \u0432 Data URI \u043D\u0435 \u0441\u043E\u0432\u043F\u0430\u0434\u0430\u0435\u0442 \u0441 \u0444\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u043C \u0444\u043E\u0440\u043C\u0430\u0442\u043E\u043C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F.", invalid_image: "\u0421\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u043D\u0435\u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u0430 \u0438\u043B\u0438 \u043E\u0431\u0440\u0435\u0437\u0430\u043D\u0430.", image_dimensions: "\u0420\u0430\u0437\u043C\u0435\u0440\u044B \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u0434\u043E\u043B\u0436\u043D\u044B \u0431\u044B\u0442\u044C \u043E\u0442 1 \u0434\u043E 8192 \u043F\u0438\u043A\u0441\u0435\u043B\u0435\u0439 \u043F\u043E \u043A\u0430\u0436\u0434\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u0435.", pixel_limit: "\u041F\u0440\u0435\u0432\u044B\u0448\u0435\u043D \u0441\u0443\u043C\u043C\u0430\u0440\u043D\u044B\u0439 \u0431\u044E\u0434\u0436\u0435\u0442 16 777 216 \u043F\u0438\u043A\u0441\u0435\u043B\u0435\u0439 \u0445\u043E\u043B\u0441\u0442\u0430 \u0441 \u0443\u0447\u0451\u0442\u043E\u043C \u043A\u0430\u0434\u0440\u043E\u0432 \u0430\u043D\u0438\u043C\u0430\u0446\u0438\u0438.", frame_limit: "\u0412 \u0430\u043D\u0438\u043C\u0430\u0446\u0438\u0438 \u0431\u043E\u043B\u044C\u0448\u0435 100 \u043A\u0430\u0434\u0440\u043E\u0432 \u0438\u043B\u0438 \u043D\u0435\u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u043E\u0435 \u0447\u0438\u0441\u043B\u043E \u043A\u0430\u0434\u0440\u043E\u0432.", dimension_mismatch: "\u0420\u0430\u0437\u043C\u0435\u0440\u044B \u043F\u043E\u0441\u043B\u0435 \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u043E\u043C \u043D\u0435 \u0441\u043E\u0432\u043F\u0430\u0434\u0430\u044E\u0442 \u0441 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u043C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F.", image_decode_error: "\u0411\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0435 \u0441\u043C\u043E\u0433 \u0434\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435. \u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D.", worker_unavailable: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F. \u041F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443 \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 \u0441 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u043E\u0439 module worker.", worker_error: "\u041E\u0448\u0438\u0431\u043A\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0430 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0444\u0430\u0439\u043B \u043C\u0435\u043D\u044C\u0448\u0435\u0433\u043E \u0440\u0430\u0437\u043C\u0435\u0440\u0430 \u0432 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u043C\u043E\u043C \u0444\u043E\u0440\u043C\u0430\u0442\u0435.", timeout: "\u041F\u0440\u0435\u0432\u044B\u0448\u0435\u043D\u043E \u0432\u0440\u0435\u043C\u044F \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u2014 \u0434\u0432\u0435 \u0441\u0435\u043A\u0443\u043D\u0434\u044B. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u043C\u0435\u043D\u044C\u0448\u0435\u0433\u043E \u0440\u0430\u0437\u043C\u0435\u0440\u0430.", cancelled: "\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043E\u0442\u043C\u0435\u043D\u0435\u043D\u0430.", clipboard_unavailable: "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u0431\u0443\u0444\u0435\u0440\u0443 \u043E\u0431\u043C\u0435\u043D\u0430.", download_unavailable: "\u0411\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0435 \u0441\u043C\u043E\u0433 \u043D\u0430\u0447\u0430\u0442\u044C \u0441\u043A\u0430\u0447\u0438\u0432\u0430\u043D\u0438\u0435.", internal_error: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044C \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u043C\u0435\u043D\u044C\u0448\u0435\u0433\u043E \u0440\u0430\u0437\u043C\u0435\u0440\u0430 \u0432 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u043C\u043E\u043C \u0444\u043E\u0440\u043C\u0430\u0442\u0435." },
+    hi: { empty_input: "\u092A\u0939\u0932\u0947 Base64 \u092F\u093E \u0907\u092E\u0947\u091C Data URI \u092A\u0947\u0938\u094D\u091F \u0915\u0930\u0947\u0902\u0964", input_limit: "\u0907\u0928\u092A\u0941\u091F 8 MiB \u0905\u0915\u094D\u0937\u0930\u094B\u0902 \u0915\u0940 \u0938\u0940\u092E\u093E \u0938\u0947 \u092C\u0921\u093C\u093E \u0939\u0948\u0964", invalid_data_uri: "data:image/png;base64,\u2026 \u092F\u093E \u0915\u093F\u0938\u0940 \u0926\u0942\u0938\u0930\u0947 \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u0907\u092E\u0947\u091C MIME \u092A\u094D\u0930\u0915\u093E\u0930 \u0915\u093E \u0909\u092A\u092F\u094B\u0917 \u0915\u0930\u0947\u0902\u0964 \u0905\u0924\u093F\u0930\u093F\u0915\u094D\u0924 \u092A\u0948\u0930\u093E\u092E\u0940\u091F\u0930 \u0928 \u091C\u094B\u0921\u093C\u0947\u0902\u0964", unsupported_format: "\u0938\u093F\u0930\u094D\u092B\u093C PNG, JPEG, GIF \u0914\u0930 WebP \u0915\u0947 Data URI \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u0939\u0948\u0902\u0964 SVG \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964", invalid_base64: "\u092E\u093E\u0928\u0915 Base64 \u0917\u0932\u0924 \u0939\u0948\u0964 \u0905\u0915\u094D\u0937\u0930, \u092A\u0948\u0921\u093F\u0902\u0917 \u0914\u0930 \u0906\u0916\u093C\u093F\u0930\u0940 \u092C\u093F\u091F \u091C\u093E\u0901\u091A\u0947\u0902\u0964 Base64URL \u0914\u0930 \u092A\u094D\u0930\u0924\u093F\u0936\u0924 \u090F\u0928\u094D\u0915\u094B\u0921\u093F\u0902\u0917 \u0938\u094D\u0935\u0940\u0915\u093E\u0930 \u0928\u0939\u0940\u0902 \u0939\u0948\u0902\u0964", decoded_limit: "\u0921\u093F\u0915\u094B\u0921 \u0915\u0940 \u0917\u0908 \u092B\u093C\u093E\u0907\u0932 6 MiB \u0938\u0947 \u092C\u0921\u093C\u0940 \u0939\u0948\u0964", non_image: "\u0921\u093F\u0915\u094B\u0921 \u0915\u093F\u090F \u0917\u090F \u092C\u093E\u0907\u091F \u0915\u093F\u0938\u0940 \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u0907\u092E\u0947\u091C \u0915\u0947 \u0928\u0939\u0940\u0902 \u0939\u0948\u0902\u0964", mime_mismatch: "Data URI \u0915\u093E MIME \u092A\u094D\u0930\u0915\u093E\u0930 \u0905\u0938\u0932\u0940 \u0907\u092E\u0947\u091C \u092B\u093C\u0949\u0930\u094D\u092E\u0948\u091F \u0938\u0947 \u092E\u0947\u0932 \u0928\u0939\u0940\u0902 \u0916\u093E\u0924\u093E\u0964", invalid_image: "\u0907\u092E\u0947\u091C \u0915\u0940 \u0938\u0902\u0930\u091A\u0928\u093E \u0917\u0932\u0924 \u092F\u093E \u0905\u0927\u0942\u0930\u0940 \u0939\u0948\u0964", image_dimensions: "\u0907\u092E\u0947\u091C \u0915\u0940 \u0939\u0930 \u0913\u0930 \u0915\u093E \u0906\u0915\u093E\u0930 1 \u0938\u0947 8192 \u092A\u093F\u0915\u094D\u0938\u0947\u0932 \u0939\u094B\u0928\u093E \u091A\u093E\u0939\u093F\u090F\u0964", pixel_limit: "\u090F\u0928\u093F\u092E\u0947\u0936\u0928 \u0915\u0947 \u092B\u093C\u094D\u0930\u0947\u092E \u0938\u0939\u093F\u0924 \u0915\u0948\u0928\u0935\u093E\u0938 \u092A\u093F\u0915\u094D\u0938\u0947\u0932 \u0915\u093E \u0915\u0941\u0932 \u0906\u0915\u093E\u0930 16,777,216 \u0915\u0940 \u0938\u0940\u092E\u093E \u0938\u0947 \u092C\u0921\u093C\u093E \u0939\u0948\u0964", frame_limit: "\u090F\u0928\u093F\u092E\u0947\u0936\u0928 \u092E\u0947\u0902 100 \u0938\u0947 \u091C\u093C\u094D\u092F\u093E\u0926\u093E \u092B\u093C\u094D\u0930\u0947\u092E \u0939\u0948\u0902 \u092F\u093E \u092B\u093C\u094D\u0930\u0947\u092E \u0915\u0940 \u0938\u0902\u0916\u094D\u092F\u093E \u0917\u0932\u0924 \u0939\u0948\u0964", dimension_mismatch: "\u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u092E\u0947\u0902 \u0921\u093F\u0915\u094B\u0921 \u0915\u093F\u092F\u093E \u0917\u092F\u093E \u0906\u0915\u093E\u0930 \u0907\u092E\u0947\u091C \u0915\u0947 \u0939\u0947\u0921\u0930 \u0938\u0947 \u092E\u0947\u0932 \u0928\u0939\u0940\u0902 \u0916\u093E\u0924\u093E\u0964", image_decode_error: "\u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u092F\u0939 \u0907\u092E\u0947\u091C \u0921\u093F\u0915\u094B\u0921 \u0928\u0939\u0940\u0902 \u0915\u0930 \u0938\u0915\u093E\u0964 \u0907\u092E\u0947\u091C \u092A\u0930\u093F\u0923\u093E\u092E \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964", worker_unavailable: "\u0907\u092E\u0947\u091C worker \u0936\u0941\u0930\u0942 \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u093E\u0964 module worker \u0935\u093E\u0932\u0947 \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u092E\u0947\u0902 \u092A\u0947\u091C \u092B\u093F\u0930 \u0916\u094B\u0932\u0947\u0902\u0964", worker_error: "\u0907\u092E\u0947\u091C worker \u092E\u0947\u0902 \u0938\u092E\u0938\u094D\u092F\u093E \u0939\u0941\u0908\u0964 \u0915\u093F\u0938\u0940 \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u092B\u093C\u0949\u0930\u094D\u092E\u0948\u091F \u0915\u0940 \u091B\u094B\u091F\u0940 \u0907\u092E\u0947\u091C \u0906\u091C\u093C\u092E\u093E\u090F\u0901\u0964", timeout: "\u092A\u094D\u0930\u094B\u0938\u0947\u0938\u093F\u0902\u0917 \u0915\u0940 \u0926\u094B \u0938\u0947\u0915\u0902\u0921 \u0915\u0940 \u0938\u0940\u092E\u093E \u092A\u093E\u0930 \u0939\u094B \u0917\u0908\u0964 \u091B\u094B\u091F\u0940 \u0907\u092E\u0947\u091C \u0906\u091C\u093C\u092E\u093E\u090F\u0901\u0964", cancelled: "\u092A\u094D\u0930\u094B\u0938\u0947\u0938\u093F\u0902\u0917 \u0930\u0926\u094D\u0926 \u0915\u0930 \u0926\u0940 \u0917\u0908\u0964", clipboard_unavailable: "\u0915\u094D\u0932\u093F\u092A\u092C\u094B\u0930\u094D\u0921 \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964", download_unavailable: "\u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u0921\u093E\u0909\u0928\u0932\u094B\u0921 \u0936\u0941\u0930\u0942 \u0928\u0939\u0940\u0902 \u0915\u0930 \u0938\u0915\u093E\u0964", internal_error: "\u092A\u094D\u0930\u094B\u0938\u0947\u0938\u093F\u0902\u0917 \u092A\u0942\u0930\u0940 \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u0940\u0964 \u0915\u093F\u0938\u0940 \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u092B\u093C\u0949\u0930\u094D\u092E\u0948\u091F \u0915\u0940 \u091B\u094B\u091F\u0940 \u0907\u092E\u0947\u091C \u0906\u091C\u093C\u092E\u093E\u090F\u0901\u0964" }
+  };
+  var LOCALE_KEYS = Object.freeze(Object.keys(TEXT.en));
+  function createI18n(search = "", fallback = "") {
+    const candidate = new URLSearchParams(search).get("lang") || fallback;
+    const locale = ["en", "ru", "hi"].includes(candidate) ? candidate : "en";
+    const t2 = (key, values = {}) => String(TEXT[locale][key] ?? key).replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ""));
+    return { locale, t: t2, error: ({ code }) => ERRORS[locale][code] ?? ERRORS[locale].internal_error, apply(document2) {
+      document2.documentElement.lang = locale;
+      document2.title = t2("title");
+      for (const node of document2.querySelectorAll("[data-i18n]")) node.textContent = t2(node.dataset.i18n);
+      for (const node of document2.querySelectorAll("[data-i18n-aria]")) node.setAttribute("aria-label", t2(node.dataset.i18nAria));
+    } };
+  }
+
+  // tools/google-colab-base64-decoder/vendor/image-widget/app.mjs
+  var i18n = createI18n(location.search, document.documentElement.dataset.locale || "");
+  var { t } = i18n;
+  i18n.apply(document);
+  var $ = (id) => document.getElementById(id);
+  var input = $("base64-input");
+  var preview = $("image-preview");
+  var runner = new Base64ImageRunner();
+  var exportButtons = [$("copy-data-uri-btn"), $("download-image-btn")];
+  var revision = 0;
+  var running = false;
+  var output = null;
+  var pendingImage = null;
+  var liveUrl = null;
+  var inputReported = false;
+  var inputOrigin = "manual";
+  var downloadUrls = /* @__PURE__ */ new Map();
+  function emit(type, payload = {}) {
+    if (window.parent === window) return;
+    const message = { source: "dev-tooling-hub", version: 1, type: `tool:${type}`, toolId: "base64-to-image", payload };
+    try {
+      if (typeof window.__dthEmit === "function") window.__dthEmit(message);
+      else window.parent.postMessage(message, location.origin);
+    } catch {
+    }
+  }
+  function status(text, state = "") {
+    $("status").textContent = text;
+    $("status").dataset.state = state;
+  }
+  function busy(value) {
+    running = value;
+    $("decode-btn").disabled = value;
+    $("cancel-btn").hidden = !value;
+    $("result-panel").setAttribute("aria-busy", String(value));
+  }
+  function revoke(url) {
+    try {
+      URL.revokeObjectURL(url);
+    } catch {
+    }
+  }
+  function clearOutput() {
+    output = null;
+    exportButtons.forEach((button) => {
+      button.disabled = true;
+    });
+    $("result-content").hidden = true;
+    preview.replaceChildren();
+    if (liveUrl) {
+      revoke(liveUrl);
+      liveUrl = null;
+    }
+    for (const [url, timer] of downloadUrls) {
+      clearTimeout(timer);
+      revoke(url);
+    }
+    downloadUrls.clear();
+    $("data-uri-output").value = "";
+    for (const id of ["image-format", "image-mime", "image-dimensions", "image-bytes"]) $(id).textContent = "";
+    $("animation-note").hidden = true;
+    $("result-badge").textContent = t("notDecoded");
+    $("export-status").textContent = "";
+  }
+  function invalidate(event) {
+    if (!inputReported && event?.isTrusted === true && event.type === "input" && input.value.trim()) {
+      inputReported = true;
+      emit("input", { action: "input_started", source_type: "manual" });
+    }
+    if (event) inputOrigin = "manual";
+    revision++;
+    runner.cancel();
+    pendingImage?.cancel();
+    busy(false);
+    clearOutput();
+    status(t("changed"));
+  }
+  function currentOutput() {
+    if (!output) return null;
+    if (output.source !== input.value) {
+      invalidate();
+      return null;
+    }
+    return output;
+  }
+  function stillCurrent(request, token) {
+    return token === revision && output === request && Boolean(currentOutput());
+  }
+  function browserDecode(result) {
+    return new Promise((resolve, reject) => {
+      let url, image, done = false, timer;
+      const request = { cancel: () => finish(new Base64ImageError("cancelled")) };
+      function finish(error) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (pendingImage === request) pendingImage = null;
+        if (image) {
+          image.onload = null;
+          image.onerror = null;
+        }
+        if (error) {
+          image?.removeAttribute("src");
+          if (url) revoke(url);
+          reject(error);
+        } else resolve({ url, image, blob });
+      }
+      let blob;
+      try {
+        blob = new Blob([result.bytes], { type: result.mime });
+        url = URL.createObjectURL(blob);
+        image = new Image();
+      } catch {
+        finish(new Base64ImageError("image_decode_error"));
+        return;
+      }
+      pendingImage = request;
+      timer = setTimeout(() => finish(new Base64ImageError("timeout")), LIMITS.timeoutMs);
+      image.onload = async () => {
+        try {
+          if (typeof image.decode === "function") await image.decode();
+          if (done) return;
+          const width = image.naturalWidth, height = image.naturalHeight;
+          if (!width || !height || width > LIMITS.dimension || height > LIMITS.dimension) throw new Base64ImageError("image_dimensions");
+          if (width * height * result.frames > LIMITS.pixels) throw new Base64ImageError("pixel_limit");
+          const matches = width === result.width && height === result.height;
+          const orientedJpeg = result.mime === "image/jpeg" && width === result.height && height === result.width;
+          if (!matches && !orientedJpeg) throw new Base64ImageError("dimension_mismatch");
+          finish();
+        } catch (error) {
+          finish(error instanceof Base64ImageError ? error : new Base64ImageError("image_decode_error"));
+        }
+      };
+      image.onerror = () => finish(new Base64ImageError("image_decode_error"));
+      image.src = url;
+    });
+  }
+  async function decode(event) {
+    const cause = event?.isTrusted === true ? { action: "decode", source_type: inputOrigin === "sample" && input.value === `data:image/png;base64,${SAMPLE_PNG}` ? "sample" : event.type === "keydown" ? "keyboard" : "manual" } : null;
+    invalidate();
+    const token = revision, source = input.value;
+    busy(true);
+    status(t("running"));
+    if (cause) emit("action", cause);
+    let decodedPreview;
+    try {
+      const result = await runner.run(source);
+      if (token !== revision) return;
+      if (source !== input.value) {
+        invalidate();
+        return;
+      }
+      decodedPreview = await browserDecode(result);
+      if (token !== revision || source !== input.value) {
+        revoke(decodedPreview.url);
+        if (token === revision) invalidate();
+        return;
+      }
+      const uri = `data:${result.mime};base64,${result.base64}`;
+      decodedPreview.image.id = "decoded-image";
+      decodedPreview.image.alt = t("previewAlt");
+      decodedPreview.image.className = "ym-hide-content ph-no-capture";
+      decodedPreview.image.setAttribute("data-clarity-mask", "true");
+      decodedPreview.image.setAttribute("data-private", "true");
+      preview.replaceChildren(decodedPreview.image);
+      liveUrl = decodedPreview.url;
+      $("image-format").textContent = result.format;
+      $("image-mime").textContent = result.mime;
+      $("image-dimensions").textContent = t("dimensionsValue", { width: decodedPreview.image.naturalWidth, height: decodedPreview.image.naturalHeight });
+      $("image-bytes").textContent = t("bytesValue", { value: result.byteLength.toLocaleString(i18n.locale) });
+      $("data-uri-output").value = uri;
+      $("animation-note").hidden = !result.animated;
+      output = { source, result, uri, blob: decodedPreview.blob };
+      $("result-content").hidden = false;
+      exportButtons.forEach((button) => {
+        button.disabled = false;
+      });
+      $("result-badge").textContent = t("done");
+      status(t("completed"), "success");
+      if (cause) emit("result", { ...cause, success: true, status: "completed" });
+    } catch (error) {
+      if (token !== revision) return;
+      if (source !== input.value) {
+        invalidate();
+        return;
+      }
+      if (decodedPreview?.url && decodedPreview.url !== liveUrl) revoke(decodedPreview.url);
+      clearOutput();
+      const safe = serializeError(error);
+      if (safe.code === "cancelled") {
+        status(t("cancelledHelp"));
+        $("result-badge").textContent = t("cancelled");
+      } else {
+        status(i18n.error(safe), "error");
+        $("result-badge").textContent = t("noResult");
+        if (cause) emit("error", { ...cause, success: false, error_type: safe.code });
+      }
+    } finally {
+      if (token === revision) busy(false);
+    }
+  }
+  function cancel() {
+    if (!running) return;
+    invalidate();
+    $("result-badge").textContent = t("cancelled");
+    status(t("cancelledHelp"));
+  }
+  function fallbackCopy(text) {
+    const node = document.createElement("textarea");
+    node.value = text;
+    node.setAttribute("readonly", "");
+    node.className = "ym-hide-content ym-disable-keys ph-no-capture";
+    node.setAttribute("data-clarity-mask", "true");
+    node.style.position = "fixed";
+    node.style.left = "-9999px";
+    document.body.append(node);
+    try {
+      node.select();
+      return document.execCommand?.("copy") === true;
+    } catch {
+      return false;
+    } finally {
+      node.remove();
+    }
+  }
+  async function copy(event) {
+    const request = currentOutput();
+    if (!request || $("copy-data-uri-btn").disabled) return;
+    const token = revision, trusted = event?.isTrusted === true;
+    $("export-status").textContent = t("copying");
+    let copied = false;
+    try {
+      if (typeof navigator.clipboard?.writeText === "function") {
+        await navigator.clipboard.writeText(request.uri);
+        copied = true;
+      }
+    } catch {
+    }
+    if (!stillCurrent(request, token)) return;
+    if (!copied) copied = fallbackCopy(request.uri);
+    if (!stillCurrent(request, token)) return;
+    $("export-status").textContent = t(copied ? "copied" : "copyFailed");
+    if (trusted) emit(copied ? "export" : "error", copied ? { action: "copy_data_uri", output_type: "clipboard", success: true } : { action: "copy_data_uri", output_type: "clipboard", success: false, error_type: "clipboard_unavailable" });
+  }
+  function download(event) {
+    const request = currentOutput();
+    if (!request || $("download-image-btn").disabled) return;
+    const trusted = event?.isTrusted === true;
+    let url, anchor;
+    try {
+      url = URL.createObjectURL(request.blob);
+      anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `decoded-image.${{ PNG: "png", JPEG: "jpg", GIF: "gif", WebP: "webp" }[request.result.format]}`;
+      document.body.append(anchor);
+      anchor.click();
+      $("export-status").textContent = t("downloaded");
+      if (trusted) emit("export", { action: "download_image", output_type: "download", success: true, status: "download_requested" });
+      const timer = setTimeout(() => {
+        revoke(url);
+        downloadUrls.delete(url);
+      }, 1e3);
+      downloadUrls.set(url, timer);
+    } catch {
+      if (url) revoke(url);
+      $("export-status").textContent = t("downloadFailed");
+      if (trusted) emit("error", { action: "download_image", output_type: "download", success: false, error_type: "download_unavailable" });
+    } finally {
+      anchor?.remove();
+    }
+  }
+  input.addEventListener("input", invalidate);
+  input.addEventListener("change", (event) => {
+    if (currentOutput()?.source !== input.value) invalidate(event);
+  });
+  input.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      if (!running) void decode(event);
+    }
+  });
+  $("decode-btn").addEventListener("click", (event) => {
+    void decode(event);
+  });
+  $("cancel-btn").addEventListener("click", cancel);
+  $("load-example-btn").addEventListener("click", () => {
+    invalidate();
+    input.value = `data:image/png;base64,${SAMPLE_PNG}`;
+    inputOrigin = "sample";
+    status(t("prepared"));
+  });
+  $("clear-btn").addEventListener("click", () => {
+    invalidate();
+    input.value = "";
+    inputOrigin = "manual";
+    status(t("initial"));
+    input.focus();
+  });
+  $("preview-background").addEventListener("change", (event) => {
+    preview.dataset.background = ["checker", "light", "dark"].includes(event.target.value) ? event.target.value : "checker";
+  });
+  $("copy-data-uri-btn").addEventListener("click", (event) => {
+    void copy(event);
+  });
+  $("download-image-btn").addEventListener("click", download);
+  $("theme-button").addEventListener("click", () => {
+    if ($("theme-button").dataset.tdlThemeBridge === "true") return;
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.siteTheme = theme;
+    document.documentElement.style.colorScheme = theme;
+  });
+  window.addEventListener("pagehide", () => {
+    invalidate();
+    status(t("initial"));
+  });
+  clearOutput();
+  emit("ready");
+})();
+</script><script>(() => {
+  // tools/google-colab-base64-decoder/core.mjs
+  var STANDARD = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var ASCII_SPACE = /[\t\n\v\f\r ]/g;
+  var TOKEN = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
+  var Base64DecodeError = class extends Error {
+    constructor(code, message) {
+      super(message);
+      this.name = "Base64DecodeError";
+      this.code = code;
+    }
+  };
+  function fail(code, message) {
+    throw new Base64DecodeError(code, message);
+  }
+  function checkedLimit(value, name) {
+    if (!Number.isSafeInteger(value) || value < 0) fail("invalid_options", `${name} must be a non-negative safe integer.`);
+    return value;
+  }
+  function parseDataUri(source) {
+    const comma = source.indexOf(",");
+    if (comma < 0) fail("invalid_data_uri", "The Data URI needs a comma before its Base64 data.");
+    const parts = source.slice(5, comma).split(";");
+    if (parts.length < 2 || parts.pop().toLowerCase() !== "base64") fail("invalid_data_uri", "Use a Base64 Data URI ending its header with ;base64,.");
+    const mediaType = parts.shift();
+    const mimeParts = mediaType.split("/");
+    if (mediaType && (mimeParts.length !== 2 || !mimeParts.every((part) => TOKEN.test(part)))) fail("invalid_data_uri", "The Data URI media type must have the form type/subtype.");
+    for (const parameter of parts) {
+      const equals = parameter.indexOf("=");
+      if (equals < 1 || !TOKEN.test(parameter.slice(0, equals)) || !parameter.slice(equals + 1) || /[\x00-\x20\x7f,]/.test(parameter.slice(equals + 1))) fail("invalid_data_uri", "The Data URI contains an invalid media-type parameter.");
+    }
+    return { payload: source.slice(comma + 1), mime: mediaType ? mediaType.toLowerCase() : "text/plain" };
+  }
+  function decodeBytes(canonical, byteLength) {
+    const bytes = new Uint8Array(byteLength);
+    let offset = 0;
+    for (let i = 0; i < canonical.length; i += 4) {
+      const a = STANDARD.indexOf(canonical[i]);
+      const b = STANDARD.indexOf(canonical[i + 1]);
+      const c = canonical[i + 2] === "=" ? 0 : STANDARD.indexOf(canonical[i + 2]);
+      const d = canonical[i + 3] === "=" ? 0 : STANDARD.indexOf(canonical[i + 3]);
+      const bits = a << 18 | b << 12 | c << 6 | d;
+      if (offset < byteLength) bytes[offset++] = bits >>> 16 & 255;
+      if (offset < byteLength) bytes[offset++] = bits >>> 8 & 255;
+      if (offset < byteLength) bytes[offset++] = bits & 255;
+    }
+    return bytes;
+  }
+  function classifyText(bytes) {
+    let text;
+    try {
+      text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+    } catch {
+      return { text: null, isUtf8: false, kind: "binary", url: null };
+    }
+    const candidate = text.trim();
+    if (/^https?:\/\//i.test(candidate) && !/[\x00-\x20\x7f]/.test(candidate)) {
+      try {
+        const parsed = new URL(candidate);
+        if ((parsed.protocol === "http:" || parsed.protocol === "https:") && parsed.hostname) return { text, isUtf8: true, kind: "url", url: candidate };
+      } catch {
+      }
+    }
+    return { text, isUtf8: true, kind: "text", url: null };
+  }
+  function decodeBase64(source, options = {}) {
+    if (typeof source !== "string") fail("invalid_input", "Base64 input must be text.");
+    if (!options || typeof options !== "object") fail("invalid_options", "Decoder options must be an object.");
+    const { alphabet = "auto", maxInputChars = 8 * 1024 * 1024, maxDecodedBytes = 6 * 1024 * 1024 } = options;
+    if (!["auto", "standard", "url-safe"].includes(alphabet)) fail("invalid_options", "Choose auto, standard or url-safe as the Base64 alphabet.");
+    checkedLimit(maxInputChars, "maxInputChars");
+    checkedLimit(maxDecodedBytes, "maxDecodedBytes");
+    if (source.length > maxInputChars) fail("input_limit", `Input exceeds the ${maxInputChars.toLocaleString("en-US")}-character limit.`);
+    const normalizations = [];
+    const outer = source.replace(/^[\t\n\v\f\r ]+|[\t\n\v\f\r ]+$/g, "");
+    let payload = outer, mime = null;
+    if (/^data:/i.test(outer)) {
+      ({ payload, mime } = parseDataUri(outer));
+      normalizations.push("The Data URI header was removed; its media type is metadata only.");
+    }
+    const compact = payload.replace(ASCII_SPACE, "");
+    if (compact.length !== payload.length || outer.length !== source.length) normalizations.push("ASCII whitespace was ignored.");
+    if (!compact) fail("empty_input", "Paste Base64 data or choose an encoded text file first.");
+    if (/[^A-Za-z0-9+/_=\-]/.test(compact)) fail("invalid_character", "Input contains a character outside the Base64 alphabet. Only ASCII whitespace is ignored.");
+    const hasStandard = /[+/]/.test(compact), hasUrlSafe = /[-_]/.test(compact);
+    if (hasStandard && hasUrlSafe) fail("mixed_alphabet", "Standard (+ /) and URL-safe (- _) Base64 characters are mixed.");
+    if (alphabet === "standard" && hasUrlSafe || alphabet === "url-safe" && hasStandard) fail("alphabet_mismatch", "The input does not match the selected Base64 alphabet.");
+    const detectedAlphabet = hasUrlSafe ? "url-safe" : hasStandard ? "standard" : alphabet === "auto" ? "compatible" : alphabet;
+    const firstPadding = compact.indexOf("=");
+    const unpadded = firstPadding < 0 ? compact : compact.slice(0, firstPadding);
+    const padding = compact.length - unpadded.length;
+    if (firstPadding >= 0 && (!/^={1,2}$/.test(compact.slice(firstPadding)) || compact.length % 4 !== 0)) fail("invalid_padding", "Padding must be one or two = signs at the end of a complete four-character group.");
+    const remainder = unpadded.length % 4;
+    if (remainder === 1) fail("invalid_length", "A Base64 payload cannot have one character in its final group.");
+    const requiredPadding = remainder === 2 ? 2 : remainder === 3 ? 1 : 0;
+    if (padding && padding !== requiredPadding) fail("invalid_padding", "The number of padding characters does not match the Base64 payload.");
+    const standardPayload = unpadded.replace(/-/g, "+").replace(/_/g, "/");
+    if (remainder === 2 && (STANDARD.indexOf(standardPayload.at(-1)) & 15) !== 0 || remainder === 3 && (STANDARD.indexOf(standardPayload.at(-1)) & 3) !== 0) fail("noncanonical_bits", "The final Base64 character has non-zero unused bits. Check the encoded data instead of guessing a correction.");
+    const byteLength = Math.floor(unpadded.length * 6 / 8);
+    if (byteLength > maxDecodedBytes) fail("decoded_limit", `Decoded data exceeds the ${maxDecodedBytes.toLocaleString("en-US")}-byte limit.`);
+    if (!padding && requiredPadding) normalizations.push("Missing Base64 padding was restored.");
+    if (hasUrlSafe) normalizations.push("URL-safe Base64 was normalized to standard Base64.");
+    const base64 = standardPayload + "=".repeat(requiredPadding);
+    const bytes = decodeBytes(base64, byteLength);
+    return { bytes, base64, alphabet: detectedAlphabet, mime, byteLength, normalizations, ...classifyText(bytes) };
+  }
+
+  // tools/google-colab-base64-decoder/handoff.mjs
+  var HANDOFF_VERSION = 1;
+  var MAX_HANDOFF_BYTES = 8 * 1024 * 1024;
+  var HANDOFF_TARGETS = Object.freeze(["url-decoder", "regex-tester", "image-to-base64"]);
+  var IMAGE_TYPES = Object.freeze(["image/png", "image/jpeg", "image/gif", "image/webp"]);
+  var encoder = new TextEncoder();
+  var HandoffError = class extends Error {
+    constructor(code, message) {
+      super(message);
+      this.name = "HandoffError";
+      this.code = code;
+    }
+  };
+  function validateHandoffPayload(value) {
+    if (!value || typeof value !== "object" || !HANDOFF_TARGETS.includes(value.target)) throw new HandoffError("invalid_target", "Choose a supported DTH tool.");
+    const payload = { target: value.target };
+    if (value.target === "image-to-base64") {
+      if (typeof value.base64 !== "string" || !value.base64 || value.base64.length > MAX_HANDOFF_BYTES || value.base64.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value.base64) || !IMAGE_TYPES.includes(value.mime)) throw new HandoffError("invalid_image", "Use a decoded PNG, JPEG, GIF or WebP image.");
+      try {
+        const binary = atob(value.base64);
+        if (btoa(binary) !== value.base64 || binary.length > 6 * 1024 * 1024) throw new Error();
+      } catch {
+        throw new HandoffError("invalid_image", "The image data is invalid or too large to transfer.");
+      }
+      payload.base64 = value.base64;
+      payload.mime = value.mime;
+      const extension = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" }[value.mime];
+      payload.filename = typeof value.filename === "string" && /^[\w .()-]{1,100}$/.test(value.filename) ? value.filename : `decoded-image.${extension}`;
+    } else {
+      if (typeof value.text !== "string" || !value.text.length) throw new HandoffError("empty_text", "Decode some text before continuing.");
+      payload.text = value.text;
+      if (value.target === "url-decoder") {
+        try {
+          const url = new URL(value.text);
+          if (!["http:", "https:"].includes(url.protocol) || value.text !== value.text.trim() || /[\u0000-\u0020\u007f]/.test(value.text) || encoder.encode(value.text).length > 1024 * 1024) throw new Error();
+        } catch {
+          throw new HandoffError("invalid_url", "The decoded result must be a complete HTTP or HTTPS URL.");
+        }
+      }
+    }
+    const dataBytes = payload.target === "image-to-base64" ? payload.base64.length : encoder.encode(payload.text).length;
+    if (dataBytes > MAX_HANDOFF_BYTES) throw new HandoffError("too_large", "This result is too large for the browser handoff. Download it and open it in the next tool.");
+    return payload;
+  }
+  function validateReceiverUrl(value) {
+    let url;
+    try {
+      url = new URL(value);
+    } catch {
+      throw new HandoffError("invalid_receiver", "The DTH destination URL is invalid.");
+    }
+    const production = url.protocol === "https:" && url.hostname === "developertoolinghub.com" && !url.port;
+    const local = ["http:", "https:"].includes(url.protocol) && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    if (!production && !local || url.username || url.password) throw new HandoffError("invalid_receiver", "Results can only be sent to DTH or the local preview.");
+    return url;
+  }
+  function matchesHandoffMessage(event, { window: destination, origin, token, target, type }) {
+    const data = event?.data;
+    return event?.source === destination && event.origin === origin && data?.version === HANDOFF_VERSION && data.token === token && data.target === target && data.type === type;
+  }
+  async function continueOnDth(value, { receiverUrl: receiverUrl2 = "https://developertoolinghub.com/colab/continue/", timeoutMs = 35e3, signal } = {}) {
+    const payload = validateHandoffPayload(value), destination = validateReceiverUrl(receiverUrl2);
+    if (signal?.aborted) throw new HandoffError("cancelled", "The result changed. Decode it again before continuing.");
+    const random = new Uint8Array(16);
+    crypto.getRandomValues(random);
+    const token = Array.from(random, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    destination.searchParams.set("tool", payload.target);
+    destination.searchParams.set("utm_source", "github");
+    destination.searchParams.set("utm_medium", "referral");
+    destination.searchParams.set("utm_campaign", "dth_base64_decoder");
+    destination.hash = `token=${token}`;
+    return new Promise((resolve, reject) => {
+      let child = null, sent = false, done = false, timer, closedTimer;
+      const cleanup = () => {
+        clearTimeout(timer);
+        clearInterval(closedTimer);
+        window.removeEventListener("message", receive);
+        signal?.removeEventListener("abort", abort);
+      };
+      const finish = (error, result) => {
+        if (done) return;
+        done = true;
+        cleanup();
+        error ? reject(error) : resolve(result);
+      };
+      const abort = () => finish(new HandoffError("cancelled", "The result changed. Decode it again before continuing."));
+      const receive = (event) => {
+        const common = { window: child, origin: destination.origin, token, target: payload.target };
+        if (matchesHandoffMessage(event, { ...common, type: "dth-colab:ready" })) {
+          if (done || sent) return;
+          sent = true;
+          try {
+            child.postMessage({ type: "dth-colab:payload", version: HANDOFF_VERSION, token, payload }, destination.origin);
+          } catch {
+            finish(new HandoffError("send_failed", "The result could not be sent. Download it and open the next tool."));
+          }
+        } else if (sent && matchesHandoffMessage(event, { ...common, type: "dth-colab:received" })) {
+          if (event.data.status === "prefilled") finish(null, { target: payload.target, status: "prefilled" });
+        } else if (sent && matchesHandoffMessage(event, { ...common, type: "dth-colab:error" })) finish(new HandoffError("receiver_failed", "The next tool could not load this result. Download it and open the tool manually."));
+      };
+      window.addEventListener("message", receive);
+      signal?.addEventListener("abort", abort, { once: true });
+      try {
+        child = window.open(destination.href, "_blank");
+      } catch {
+      }
+      if (!child) {
+        finish(new HandoffError("popup_blocked", "Allow this tool to open a new tab, then choose Continue again. Your decoded result is still here."));
+        return;
+      }
+      if (done) return;
+      timer = setTimeout(() => finish(new HandoffError("timeout", "The site did not confirm loading your result. Keep this tab open, or download the result and open the next tool manually.")), Math.max(100, timeoutMs));
+      closedTimer = setInterval(() => {
+        try {
+          if (child.closed) finish(new HandoffError("closed", "The next tab was closed before the result was loaded."));
+        } catch {
+        }
+      }, 500);
+    });
+  }
+
+  // tools/google-colab-base64-decoder/app.mjs
+  var $ = (id) => document.getElementById(id);
+  var build = window.DTH_BUILD;
+  var mode = "universal";
+  var current = null;
+  var revision = 0;
+  var view = "text";
+  var tourIndex = -1;
+  var tourTarget = null;
+  var currentTransfer = null;
+  var transferSequence = 0;
+  document.title = "Base64 Decode \u2014 Developer Tooling Hub";
+  var universalSteps = [
+    { title: "Add your encoded data", text: "Paste Base64, Base64URL or a Base64 Data URI. Load example fills the input without decoding. Choose Base64 file reads an encoded text file.", target: "input" },
+    { title: "Choose the alphabet", text: "Use Auto detect for most data. Select Standard or URL-safe when the format is known. Missing padding is accepted and reported; malformed input is rejected.", target: "options" },
+    { title: "Decode the current input", text: "Choose Decode or press Ctrl/Command+Enter. The result is created from the current input only.", target: "run" },
+    { title: "Inspect the actual bytes and text", text: "Check the byte count, detected alphabet and any normalization. Valid UTF-8 appears as text. Hex bytes lets you inspect binary content without running it.", target: "result" },
+    { title: "Export or continue your task", text: "Copy the full decoded text or download the original bytes. A URL can continue in URL Decoder; text can continue in Regex Tester. The next tool receives this result after you choose Continue.", target: "export" }
+  ];
+  $("universal-panel").innerHTML = `
+<section class="panel"><div class="panel-heading"><h2>Encoded data</h2><span class="badge">Local processing</span></div>
+<div class="examples-bar"><label class="inline-label" for="u-example">Example</label><select id="u-example"><option value="url">Encoded URL</option><option value="text">Unicode text</option><option value="binary">Binary bytes</option></select><button id="u-load" type="button">Load example</button><button id="u-file-button" type="button">Choose Base64 file</button><input id="u-file" type="file" accept=".txt,.b64,.base64,text/plain" hidden><button id="u-clear" class="quiet" type="button">Clear</button></div>
+<label for="u-input">Base64, Base64URL or a Base64 Data URI</label><textarea id="u-input" rows="8" maxlength="8388608" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="u-help" data-u-guide="input"></textarea>
+<p id="u-help" class="help">Paste the encoded content or load a text file containing it. ASCII whitespace is ignored. Missing padding is accepted and reported. Remote URLs are never fetched.</p>
+<fieldset data-u-guide="options"><legend>Decode options</legend><label for="u-alphabet">Base64 alphabet</label><select id="u-alphabet"><option value="auto">Auto detect</option><option value="standard">Standard (+ and /)</option><option value="url-safe">URL-safe (- and _)</option></select><p class="help">Mixed alphabets, invalid padding and non-zero trailing bits are rejected rather than guessed.</p></fieldset>
+<div class="run-bar"><button id="u-decode" class="primary" type="button" data-u-guide="run">Decode</button><span class="help">Ctrl / \u2318 + Enter</span></div></section>
+<section class="panel" data-u-guide="result"><div class="panel-heading"><h2>Decoded result</h2><span id="u-badge" class="badge">Not decoded</span></div><p id="u-status" class="status" role="status" aria-live="polite">Load an example or paste your data, then choose Decode.</p>
+<div id="u-result" hidden><dl class="facts"><div><dt>Decoded bytes</dt><dd id="u-bytes"></dd></div><div><dt>Detected alphabet</dt><dd id="u-detected"></dd></div><div><dt>Content</dt><dd id="u-kind"></dd></div><div><dt>Declared MIME</dt><dd id="u-mime"></dd></div></dl><p id="u-notes" class="help"></p>
+<div class="examples-bar view-tabs"><button id="u-view-text" type="button" aria-pressed="true">Text</button><button id="u-view-hex" type="button" aria-pressed="false">Hex bytes</button><button id="u-image" type="button" hidden>Inspect in Image mode</button></div>
+<label id="u-output-label" for="u-output">Decoded UTF-8 text</label><textarea id="u-output" rows="8" readonly spellcheck="false"></textarea><p id="u-output-help" class="help"></p></div>
+<div class="output-actions" data-u-guide="export"><button id="u-copy" type="button" disabled>Copy text</button><button id="u-download" type="button" disabled>Download original bytes</button></div><p id="u-export-status" class="help export-status" role="status" aria-live="polite"></p></section>
+<section id="u-next" class="panel next-step" hidden><p class="eyebrow">Continue with this result</p><h2 id="u-next-title"></h2><p id="u-next-copy" class="subtitle"></p><button id="u-continue" class="primary" type="button"></button><p id="u-handoff-status" class="help" role="status" aria-live="polite"></p></section>
+<details class="panel limits"><summary>Formats, limits and privacy</summary><div><p>Universal mode decodes standard Base64, Base64URL and Base64 Data URIs. It validates the encoding and retains exact decoded bytes. Text is displayed only when the bytes are valid UTF-8. Binary data can be reviewed in hex and downloaded.</p><p>Limits: 8 MiB of input characters and 6 MiB of decoded bytes. Hex preview shows the first 4096 bytes; text preview shows the first 100,000 characters. Copy text and downloads preserve the entire current result.</p><p>Decoded HTML, scripts and documents are never executed. For a verified raster-image preview, switch to Image. Base64 is encoding, not encryption or a security scan.</p><p>Input processing happens in this browser. A Continue button opens a DTH tool and transfers the current result only when you choose that action. No external AI API is called.</p></div></details>`;
+  function uStatus(text, state = "") {
+    $("u-status").textContent = text;
+    $("u-status").dataset.state = state;
+  }
+  function invalidate() {
+    currentTransfer?.abort();
+    revision++;
+    current = null;
+    $("u-result").hidden = true;
+    $("u-next").hidden = true;
+    $("u-copy").disabled = true;
+    $("u-download").disabled = true;
+    $("u-output").value = "";
+    $("u-badge").textContent = "Not decoded";
+    $("u-export-status").textContent = "";
+    $("u-handoff-status").textContent = "";
+    uStatus("Input changed. Decode again to create a current result.");
+  }
+  function validCurrent() {
+    if (!current) return null;
+    if (current.source !== $("u-input").value || current.option !== $("u-alphabet").value) {
+      invalidate();
+      return null;
+    }
+    return current;
+  }
+  function imageMime(bytes) {
+    if (bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71) return "image/png";
+    if (bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return "image/jpeg";
+    if (bytes[0] === 71 && bytes[1] === 73 && bytes[2] === 70 && bytes[3] === 56) return "image/gif";
+    if (bytes[0] === 82 && bytes[1] === 73 && bytes[2] === 70 && bytes[3] === 70 && bytes[8] === 87 && bytes[9] === 69 && bytes[10] === 66 && bytes[11] === 80) return "image/webp";
+    return null;
+  }
+  function hex(bytes) {
+    return Array.from({ length: Math.ceil(Math.min(bytes.length, 4096) / 16) }, (_, line) => {
+      const start = line * 16, part = bytes.slice(start, start + 16);
+      return start.toString(16).padStart(8, "0") + "  " + [...part].map((b) => b.toString(16).padStart(2, "0")).join(" ").padEnd(47) + "  " + [...part].map((b) => b >= 32 && b <= 126 ? String.fromCharCode(b) : ".").join("");
+    }).join("\n");
+  }
+  function showView(next) {
+    view = next;
+    const item = validCurrent();
+    if (!item) return;
+    const r = item.result;
+    $("u-view-text").setAttribute("aria-pressed", String(view === "text"));
+    $("u-view-hex").setAttribute("aria-pressed", String(view === "hex"));
+    $("u-output-label").textContent = view === "hex" ? "Decoded bytes \xB7 hexadecimal" : "Decoded UTF-8 text";
+    $("u-output").value = view === "hex" ? hex(r.bytes) : r.text ?? "";
+    $("u-output-help").textContent = view === "hex" ? r.byteLength > 4096 ? "Preview shows the first 4096 bytes. Download contains every original byte." : "Exact decoded bytes. No data is executed." : r.text.length > 1e5 ? "Preview shows the first 100,000 characters. Copy text copies the complete text." : "UTF-8 decoded without replacement characters.";
+    if (view === "text") $("u-output").value = r.text.slice(0, 1e5);
+  }
+  function decode() {
+    invalidate();
+    const source = $("u-input").value, option = $("u-alphabet").value;
+    try {
+      const result = decodeBase64(source, { alphabet: option });
+      current = { source, option, result };
+      $("u-result").hidden = false;
+      $("u-badge").textContent = "Decoded";
+      $("u-bytes").textContent = result.byteLength.toLocaleString() + " bytes";
+      $("u-detected").textContent = result.alphabet;
+      $("u-kind").textContent = result.kind === "url" ? "URL \xB7 UTF-8" : result.isUtf8 ? "UTF-8 text" : "Binary data";
+      $("u-mime").textContent = result.mime || "Not declared";
+      $("u-notes").textContent = result.normalizations.length ? result.normalizations.join(" \xB7 ") : "No normalization was needed.";
+      $("u-copy").disabled = !result.isUtf8;
+      $("u-download").disabled = false;
+      $("u-view-text").disabled = !result.isUtf8;
+      $("u-image").hidden = !imageMime(result.bytes);
+      showView(result.isUtf8 ? "text" : "hex");
+      uStatus(result.isUtf8 ? "Decoded. Review the current text and choose your next step." : "Decoded as binary data. Review the bytes or download the original file.", "success");
+      if (result.isUtf8 && result.text.trim()) {
+        const url = result.kind === "url";
+        $("u-next").hidden = false;
+        $("u-next-title").textContent = url ? "Understand the link inside the data." : "Work with the text you recovered.";
+        $("u-next-copy").textContent = url ? "Open this decoded URL in DTH URL Decoder to inspect its components, query parameters and nested encodings. The destination URL is not visited." : "Open this text in DTH Regex Tester to find, extract or replace the relevant parts. The current decoded text is carried into the tool.";
+        $("u-continue").textContent = url ? "Inspect URL on DTH" : "Extract with Regex on DTH";
+      }
+    } catch (error) {
+      uStatus(error.message || "Could not decode this input.", "error");
+      $("u-badge").textContent = "No result";
+    }
+  }
+  function encodeExample(text) {
+    const bytes = new TextEncoder().encode(text);
+    return btoa([...bytes].map((b) => String.fromCharCode(b)).join(""));
+  }
+  var examples = { url: encodeExample("https://example.com/search?q=hello%20world&redirect_uri=https%3A%2F%2Fexample.com%2Fdone"), text: encodeExample("Hello, world! \u0928\u092E\u0938\u094D\u0924\u0947 \u{1F30D}\nBase64 can preserve Unicode text."), binary: btoa(Array.from({ length: 256 }, (_, i) => String.fromCharCode(i)).join("")) };
+  $("u-input").addEventListener("input", invalidate);
+  $("u-alphabet").addEventListener("change", invalidate);
+  $("u-decode").addEventListener("click", decode);
+  $("u-input").addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      decode();
+    }
+  });
+  $("u-load").addEventListener("click", () => {
+    invalidate();
+    $("u-input").value = examples[$("u-example").value];
+    uStatus("Example loaded. Choose Decode to run.");
+  });
+  $("u-clear").addEventListener("click", () => {
+    invalidate();
+    $("u-input").value = "";
+    uStatus("Paste encoded data or load an example, then choose Decode.");
+    $("u-input").focus();
+  });
+  $("u-file-button").addEventListener("click", () => $("u-file").click());
+  var fileVersion = 0;
+  $("u-file").addEventListener("change", async () => {
+    const file = $("u-file").files[0];
+    if (!file) return;
+    invalidate();
+    const token = ++fileVersion, rev = revision;
+    try {
+      if (file.size > 8 * 1024 * 1024) throw new Error("The encoded file exceeds the 8 MiB input limit.");
+      const text = await file.text();
+      if (token !== fileVersion || rev !== revision) return;
+      $("u-input").value = text;
+      uStatus("Encoded file loaded. Choose Decode to run.");
+    } catch (error) {
+      if (token === fileVersion && rev === revision) uStatus(error.message, "error");
+    } finally {
+      $("u-file").value = "";
+    }
+  });
+  $("u-view-text").addEventListener("click", () => showView("text"));
+  $("u-view-hex").addEventListener("click", () => showView("hex"));
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.style.cssText = "position:fixed;left:-10000px";
+      document.body.append(field);
+      field.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+      }
+      field.remove();
+      return ok;
+    }
+  }
+  $("u-copy").addEventListener("click", async () => {
+    const item = validCurrent();
+    if (!item?.result.isUtf8) return;
+    const rev = revision;
+    const copied = await copyText(item.result.text);
+    if (rev !== revision) return;
+    $("u-export-status").textContent = copied ? "Full decoded text copied." : "Clipboard is unavailable. Select the output and copy it manually, or download the bytes.";
+  });
+  $("u-download").addEventListener("click", () => {
+    const item = validCurrent();
+    if (!item) return;
+    const r = item.result, ext = imageMime(r.bytes)?.split("/")[1] || { "application/pdf": "pdf", "application/zip": "zip" }[r.mime] || (r.isUtf8 ? "txt" : "bin");
+    const url = URL.createObjectURL(new Blob([r.bytes], { type: "application/octet-stream" })), a = document.createElement("a");
+    a.href = url;
+    a.download = "decoded." + (ext === "jpeg" ? "jpg" : ext);
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+    $("u-export-status").textContent = "Download requested. Check your browser downloads. Original bytes are preserved.";
+  });
+  $("u-image").addEventListener("click", () => {
+    const item = validCurrent();
+    if (!item) return;
+    const mime = imageMime(item.result.bytes);
+    if (!mime) return;
+    setMode("image");
+    $("base64-input").value = `data:${mime};base64,${item.result.base64}`;
+    $("base64-input").dispatchEvent(new Event("input", { bubbles: true }));
+    $("base64-input").focus();
+    $("status").textContent = "Decoded bytes carried from Universal. Choose Decode image to verify and preview.";
+  });
+  function receiverUrl() {
+    return ["localhost", "127.0.0.1"].includes(location.hostname) ? new URL("/colab/continue/", location.origin).href : build.receiverUrl;
+  }
+  async function handoff(payload, button, status) {
+    currentTransfer?.abort();
+    const controller = new AbortController(), id = String(++transferSequence);
+    currentTransfer = controller;
+    button.dataset.transfer = id;
+    button.disabled = true;
+    status.textContent = "Opening DTH and transferring this result\u2026";
+    try {
+      await continueOnDth(payload, { receiverUrl: receiverUrl(), signal: controller.signal });
+      if (!controller.signal.aborted) status.textContent = "Result loaded in the DTH tool. Continue in the opened tab.";
+    } catch (error) {
+      if (!controller.signal.aborted) status.textContent = error.message || "Could not transfer the result. Keep this tab open and try again.";
+    } finally {
+      if (currentTransfer === controller) currentTransfer = null;
+      if (button.dataset.transfer === id) {
+        delete button.dataset.transfer;
+        button.disabled = false;
+      }
+    }
+  }
+  $("u-continue").addEventListener("click", () => {
+    const item = validCurrent();
+    if (!item) return;
+    const r = item.result;
+    if (r.isUtf8) void handoff({ target: r.kind === "url" ? "url-decoder" : "regex-tester", text: r.kind === "url" ? r.url : r.text }, $("u-continue"), $("u-handoff-status"));
+  });
+  function imageResult() {
+    const uri = $("data-uri-output").value;
+    return !$("result-content").hidden && uri.startsWith("data:image/") ? uri : null;
+  }
+  $("base64-input").addEventListener("input", () => currentTransfer?.abort());
+  for (const id of ["load-example-btn", "clear-btn", "decode-btn", "cancel-btn"]) $(id).addEventListener("click", () => currentTransfer?.abort());
+  new MutationObserver(() => {
+    const hidden = !imageResult();
+    if ($("image-next").hidden !== hidden) $("image-next").hidden = hidden;
+  }).observe($("image-panel"), { subtree: true, attributes: true, childList: true });
+  $("image-continue").addEventListener("click", () => {
+    const uri = imageResult();
+    if (!uri) return;
+    const [header, base64] = uri.split(",");
+    const mime = header.slice(5).split(";")[0];
+    void handoff({ target: "image-to-base64", base64, mime, filename: "decoded-image." + mime.split("/")[1] }, $("image-continue"), $("image-handoff-status"));
+  });
+  function steps() {
+    return mode === "image" ? build.imageGuide.steps.map((s) => ({ ...s, target: s.targetId })) : universalSteps;
+  }
+  function renderGuide() {
+    const list = $("guide-steps");
+    list.replaceChildren();
+    for (const step of steps()) {
+      const li = document.createElement("li"), title = document.createElement("strong"), text = document.createElement("span");
+      title.textContent = step.title;
+      text.textContent = step.text;
+      li.append(title, text);
+      list.append(li);
+    }
+  }
+  function closeTour() {
+    tourTarget?.classList.remove("dth-tour-target");
+    tourTarget = null;
+    tourIndex = -1;
+    $("walkthrough").hidden = true;
+  }
+  function locate() {
+    tourTarget?.classList.remove("dth-tour-target");
+    const step = steps()[tourIndex];
+    if (!step) return;
+    const selector = mode === "image" ? `#image-panel [data-guide-target="${step.target}"]` : `#universal-panel [data-u-guide="${step.target}"]`;
+    tourTarget = document.querySelector(selector);
+    const unavailable = !tourTarget || tourTarget.closest("[hidden]") || step.target === "export" && mode === "image" && $("copy-data-uri-btn").disabled || mode === "universal" && ["result", "export"].includes(step.target) && !current;
+    $("tour-unavailable").textContent = unavailable ? step.unavailableText || "Complete the current decode to reveal this control." : "";
+    const anchor = tourTarget?.closest("[hidden]") ? mode === "image" ? $("result-panel") : $("universal-panel") : tourTarget;
+    if (anchor) anchor.insertAdjacentElement("beforebegin", $("walkthrough"));
+    if (!unavailable) tourTarget.classList.add("dth-tour-target");
+    $("walkthrough").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function showTour(index) {
+    const items = steps();
+    tourIndex = Math.max(0, Math.min(index, items.length - 1));
+    const step = items[tourIndex];
+    $("walkthrough").hidden = false;
+    $("tour-progress").textContent = (mode === "image" ? "Image" : "Universal") + " \xB7 " + (tourIndex + 1) + " of " + items.length;
+    $("tour-title").textContent = step.title;
+    $("tour-text").textContent = step.text;
+    $("tour-prev").disabled = tourIndex === 0;
+    $("tour-next").textContent = tourIndex === items.length - 1 ? "Finish" : "Next";
+    locate();
+  }
+  function setMode(next) {
+    closeTour();
+    mode = next;
+    for (const name of ["universal", "image"]) {
+      const active = mode === name;
+      $("mode-" + name).setAttribute("aria-selected", String(active));
+      $("mode-" + name).tabIndex = active ? 0 : -1;
+      $(name + "-panel").hidden = !active;
+    }
+    renderGuide();
+  }
+  for (const name of ["universal", "image"]) {
+    $("mode-" + name).addEventListener("click", () => setMode(name));
+    $("mode-" + name).addEventListener("keydown", (e) => {
+      if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
+        e.preventDefault();
+        const next = e.key === "Home" ? "universal" : e.key === "End" ? "image" : mode === "image" ? "universal" : "image";
+        setMode(next);
+        $("mode-" + next).focus();
+      }
+    });
+  }
+  $("how-to-use").addEventListener("click", () => showTour(0));
+  $("start-guide").addEventListener("click", () => showTour(0));
+  $("tour-close").addEventListener("click", closeTour);
+  $("tour-prev").addEventListener("click", () => showTour(tourIndex - 1));
+  $("tour-next").addEventListener("click", () => tourIndex === steps().length - 1 ? closeTour() : showTour(tourIndex + 1));
+  $("tour-locate").addEventListener("click", locate);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeTour();
+  });
+  $("shell-theme").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
+  });
+  renderGuide();
+})();
+</script></body></html>

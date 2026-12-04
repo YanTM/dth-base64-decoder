@@ -1,0 +1,80 @@
+/* A distinct instruction surface, next to the real control in tall iframes. */
+.walkthrough {
+  --text: #14294b;
+  --muted: #405879;
+  --line: #b9cdec;
+  --input: #ffffff;
+  --soft: #e3edff;
+  --accent: #2463eb;
+  position: relative;
+  bottom: auto;
+  right: auto;
+  width: 100%;
+  max-width: 760px;
+  margin: 22px auto 26px;
+  padding: 22px 24px;
+  flex-basis: 100%;
+  scroll-margin: 16px;
+  color: var(--text);
+  background: linear-gradient(125deg, #ffffff, #eef4ff);
+  border: 2px solid #78a1ff;
+  border-left: 7px solid #2463eb;
+  border-radius: 12px;
+  box-shadow: 0 18px 46px #0005, 0 0 0 5px #78a1ff25;
+}
+.walkthrough .tour-top { align-items: flex-start; margin-bottom: 16px; }
+.walkthrough .tour-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.walkthrough .tour-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  color: #1745a3;
+  background: #dce8ff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.walkthrough .tour-label svg { width: 16px; height: 16px; flex: none; }
+.walkthrough #tour-progress {
+  margin: 0;
+  padding: 5px 9px;
+  border: 1px solid #c4d4ef;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #385375;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+.walkthrough h2 { color: #14294b; font-size: 22px; line-height: 1.3; }
+.walkthrough p { color: #405879; font-size: 15px; line-height: 1.65; margin: 12px 0; }
+.walkthrough .help:not(:empty) {
+  padding: 10px 12px;
+  border-left: 3px solid #2463eb;
+  background: #e1ebff;
+  border-radius: 4px;
+  color: #224476;
+  font-size: 14px;
+}
+.walkthrough .output-actions { margin-top: 18px; gap: 10px; }
+.walkthrough .output-actions button { min-height: 42px; padding: 9px 14px; font-size: 14px; }
+.walkthrough button:not(.primary) { color: #24416c; background: #ffffff; border-color: #b9cdec; }
+.walkthrough button:not(.primary):hover:not(:disabled) { background: #e3edff; }
+.walkthrough button:disabled { color: #7c8ba3; background: #edf2fa; border-color: #d4deed; opacity: 1; }
+.walkthrough #tour-next { background: #2463eb; color: #ffffff; border-color: #2463eb; }
+.walkthrough #tour-next:hover { background: #174ec2; border-color: #174ec2; }
+.walkthrough #tour-close { min-width: 36px; min-height: 36px; padding: 3px 9px; color: #24416c; border-radius: 6px; }
+html[data-theme=light] .walkthrough { box-shadow: 0 14px 34px #213d6925, 0 0 0 5px #78a1ff1a; }
+@media (max-width: 600px) {
+  .walkthrough { bottom: auto; right: auto; width: 100%; padding: 17px 16px; margin: 20px 0 24px; border-left-width: 5px; }
+  .walkthrough .tour-meta { gap: 7px; }
+  .walkthrough h2 { font-size: 20px; }
+  .walkthrough .output-actions { gap: 8px; }
+  .walkthrough .output-actions button { padding: 8px 11px; }
+}
