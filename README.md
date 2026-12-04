@@ -23,3 +23,7 @@ The continuation opens DTH in a new tab. Selected text or image data transfers b
 The self-contained index.html contains the complete interface and browser logic. The src directory exposes the strict decoder and handoff protocol with their tests. Run npm test with Node.js 24 or newer; there are no runtime dependencies. The standalone tool also works offline after download; website continuation needs an internet connection.
 
 Published by [Developer Tooling Hub](https://developertoolinghub.com/?utm_source=github&utm_medium=referral&utm_campaign=base64_decode).
+
+## License
+
+MIT. See LICENSE. This release covers the separate decoder; the main DTH website is outside its scope.

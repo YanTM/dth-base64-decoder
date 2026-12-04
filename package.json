@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Standalone Base64 decoder with guided learning and DTH continuation",
   "scripts": {
     "test": "node --test --test-isolation=none src/core.test.mjs src/handoff.test.mjs"
